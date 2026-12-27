@@ -1,0 +1,161 @@
+import { GITHUB_USERNAME, getProjectsPayload } from "@/lib/github";
+import { StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+
+const updatedDateFormatter = new Intl.DateTimeFormat("tr-TR", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+
+function formatUpdatedDate(isoDate: string): string {
+  const parsed = Date.parse(isoDate);
+  if (Number.isNaN(parsed)) {
+    return "Tarih bilinmiyor";
+  }
+  return updatedDateFormatter.format(new Date(parsed));
+}
+
+export async function LiveGitHubRepos() {
+  const { projects, source } = await getProjectsPayload();
+  const isLive = source === "github";
+
+  return (
+    <div className="pt-20 md:pt-24">
+      <div className="flex flex-col items-start justify-between gap-4 pb-8 sm:flex-row sm:items-end">
+        <div className="space-y-3">
+          <div
+            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] ${
+              isLive
+                ? "border-apple/35 bg-apple/10 text-parchment"
+                : "border-gold/30 bg-gold/10 text-gold"
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className={`h-1.5 w-1.5 rounded-full ${
+                isLive ? "bg-apple" : "bg-gold"
+              }`}
+            />
+            <span>{isLive ? "GitHub'dan Canlı" : "Yedek Liste"}</span>
+          </div>
+
+          <h3 className="font-serif text-2xl font-medium tracking-tight text-parchment sm:text-3xl">
+            Açık Kaynak Depolar
+          </h3>
+        </div>
+
+        <a
+          href={`https://github.com/${GITHUB_USERNAME}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-parchment-muted transition-colors hover:text-gold"
+        >
+          <span>github.com/{GITHUB_USERNAME}</span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className="h-3.5 w-3.5"
+            fill="none"
+          >
+            <path
+              d="M5 11 11 5m0 0H6m5 0v5"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </a>
+      </div>
+
+      <StaggerGroup
+        as="ul"
+        className="grid gap-4 md:grid-cols-2 lg:grid-cols-3"
+      >
+        {projects.map((repo) => (
+          <StaggerItem
+            as="li"
+            key={repo.id}
+            className="group flex h-full flex-col justify-between border border-parchment/10 bg-surface/75 p-5 transition-colors hover:border-gold/35"
+          >
+            <div className="space-y-2.5">
+              <div className="flex items-start justify-between gap-3">
+                <a
+                  href={repo.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-serif text-lg font-medium leading-snug text-parchment transition-colors group-hover:text-gold"
+                >
+                  {repo.name}
+                </a>
+                {repo.liveUrl ? (
+                  <a
+                    href={repo.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 rounded-full border border-parchment/20 px-2.5 py-0.5 text-[10px] font-medium text-parchment-muted transition-colors hover:border-gold hover:text-gold"
+                  >
+                    Canlı
+                  </a>
+                ) : null}
+              </div>
+
+              <p className="line-clamp-2 text-sm leading-relaxed text-parchment-muted">
+                {repo.description}
+              </p>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-parchment/10 pt-3.5 text-xs text-parchment-subtle">
+              <div className="flex items-center gap-3">
+                {repo.language ? (
+                  <span className="inline-flex items-center gap-1.5 text-parchment/85">
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-gold"
+                    />
+                    {repo.language}
+                  </span>
+                ) : null}
+
+                <span className="inline-flex items-center gap-1">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    className="h-3.5 w-3.5 text-gold/80"
+                    fill="currentColor"
+                  >
+                    <path d="M8 1.6 9.85 5.35l4.14.6-3 2.92.71 4.13L8 11.05 4.3 13l.71-4.13-3-2.92 4.14-.6L8 1.6Z" />
+                  </svg>
+                  {repo.stars}
+                </span>
+              </div>
+
+              <time dateTime={repo.updatedAt}>
+                {formatUpdatedDate(repo.updatedAt)}
+              </time>
+            </div>
+          </StaggerItem>
+        ))}
+      </StaggerGroup>
+    </div>
+  );
+}
+
+export function LiveGitHubReposSkeleton() {
+  return (
+    <div className="pt-20 md:pt-24" aria-busy="true">
+      <div className="space-y-3 pb-8">
+        <div className="h-5 w-32 rounded-full bg-surface-elevated" />
+        <div className="h-8 w-56 rounded-sm bg-surface-elevated" />
+      </div>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {[1, 2, 3].map((item) => (
+          <div
+            key={item}
+            className="h-40 border border-parchment/10 bg-surface/60 p-5"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

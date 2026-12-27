@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-void: #090a0d;
+  --bg-surface: #11131a;
+  --bg-surface-elevated: #171a24;
+  --text-parchment: #f2ede2;
+  --text-parchment-muted: #b5ae9f;
+  --text-parchment-subtle: #7f7a6e;
+  --accent-apple: #c93b2b;
+  --accent-apple-deep: #8f2419;
+  --accent-gold: #d4a359;
+  --accent-gold-muted: #9a743b;
+  --border-hairline: rgba(242, 237, 226, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-void: var(--bg-void);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-parchment: var(--text-parchment);
+  --color-parchment-muted: var(--text-parchment-muted);
+  --color-parchment-subtle: var(--text-parchment-subtle);
+  --color-apple: var(--accent-apple);
+  --color-apple-deep: var(--accent-apple-deep);
+  --color-gold: var(--accent-gold);
+  --color-gold-muted: var(--accent-gold-muted);
+  --font-serif: var(--font-fraunces), "Georgia", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg-void);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-void);
+  color: var(--text-parchment);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(212, 163, 89, 0.05), transparent 42%),
+    radial-gradient(circle at 85% 22%, rgba(201, 59, 43, 0.045), transparent 36%);
+}
+
+::selection {
+  background-color: var(--accent-apple);
+  color: var(--text-parchment);
 }
