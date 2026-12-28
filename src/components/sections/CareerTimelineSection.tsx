@@ -209,6 +209,12 @@ export function CareerTimelineSection() {
                         {milestone.title}
                       </h2>
 
+                      {milestone.period ? (
+                        <p className="text-xs font-medium text-gold sm:text-sm">
+                          {milestone.period}
+                        </p>
+                      ) : null}
+
                       {milestone.description ? (
                         <p className="text-sm leading-relaxed text-parchment/90">
                           {milestone.description}

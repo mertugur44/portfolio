@@ -10,7 +10,7 @@ export function IntroSection() {
       <Container>
         <Reveal className="space-y-14 md:space-y-20">
           <h2 className="mx-auto max-w-4xl text-center font-serif text-3xl font-medium leading-[1.2] tracking-tight text-void sm:text-4xl lg:text-5xl">
-            Sadece kod yazmıyor, sade ve ölçülebilir ürünler kuruyorum.
+            Fikri alıp çalışan bir ürüne dönüştürmeyi seviyorum.
           </h2>
 
           <div
@@ -23,9 +23,13 @@ export function IntroSection() {
               Ben kimim?
             </h3>
             <p className="max-w-xl text-base leading-relaxed text-void/75 sm:text-lg md:col-span-7">
-              Modern web arayüzlerini Next.js, TypeScript ve Tailwind CSS ile
-              geliştiren bir yazılım geliştiriciyim. Karmaşık fikirleri yalın,
-              hızlı ve bakımı kolay sistemlere dönüştürmeye odaklanıyorum.
+              İstanbul Beykent Üniversitesi Yazılım Mühendisliği mezunuyum.
+              Projelerimde Java, Python ve C# ile backend, React ile arayüz
+              geliştiriyorum. Canlıdaki projem Tadimetre&apos;de yorumlardan
+              mekân öneren bir yapay zekâ asistanı tasarladım, bitirme projemde
+              bir dil modelini finans alanında eğittim. HAWK ve VAKKO
+              stajlarımda e-ticaret sistemlerini geliştirme ve test tarafından
+              tanıdım.
             </p>
           </div>
         </Reveal>

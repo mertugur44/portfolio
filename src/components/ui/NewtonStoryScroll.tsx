@@ -308,7 +308,7 @@ export function NewtonStoryScroll({
                   href="#projeler"
                   className="inline-flex items-center gap-2 rounded-full border border-gold/65 bg-white/5 px-5 py-2.5 text-sm font-medium text-parchment transition-colors hover:border-gold hover:bg-white/10 hover:text-gold"
                 >
-                  <span>Repoları Gör</span>
+                  <span>Projeleri Gör</span>
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 16 16"

@@ -91,8 +91,32 @@ export const SKILL_TOKEN_THEMES: Readonly<Record<string, SkillTokenTheme>> = {
     glowRgba: "rgba(46, 173, 51, 0.32)",
     coreBg: "#eefaf0",
   },
+  spring: {
+    shortLabel: "Spring Boot",
+    accentHex: "#5B9A36",
+    glowRgba: "rgba(91, 154, 54, 0.32)",
+    coreBg: "#f0f8ea",
+  },
+  ai: {
+    shortLabel: "LLM / RAG",
+    accentHex: "#7C3AED",
+    glowRgba: "rgba(124, 58, 237, 0.32)",
+    coreBg: "#f5f0fe",
+  },
+  react: {
+    shortLabel: "React",
+    accentHex: "#0E8FB3",
+    glowRgba: "rgba(14, 143, 179, 0.32)",
+    coreBg: "#eaf8fc",
+  },
+  docker: {
+    shortLabel: "Docker",
+    accentHex: "#1D63ED",
+    glowRgba: "rgba(29, 99, 237, 0.32)",
+    coreBg: "#ecf2fe",
+  },
   cicd: {
-    shortLabel: "CI / AWS",
+    shortLabel: "CI/CD",
     accentHex: "#FF9900",
     glowRgba: "rgba(255, 153, 0, 0.34)",
     coreBg: "#fff6eb",
@@ -430,6 +454,78 @@ export function SkillBrandLogo({
             strokeLinecap="round"
             strokeLinejoin="round"
           />
+        </svg>
+      );
+
+    case "spring":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 32 32" className={className} fill="none">
+          <rect x="3" y="3" width="26" height="26" rx="7" fill="#5B9A36" />
+          <text
+            x="16"
+            y="20.8"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="13"
+            fontWeight="800"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            SB
+          </text>
+        </svg>
+      );
+
+    case "ai":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 32 32" className={className} fill="none">
+          <rect x="3" y="3" width="26" height="26" rx="7" fill="#7C3AED" />
+          <text
+            x="16"
+            y="20.8"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="13"
+            fontWeight="800"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            AI
+          </text>
+        </svg>
+      );
+
+    case "react":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 32 32" className={className} fill="none">
+          <rect x="3" y="3" width="26" height="26" rx="7" fill="#0E8FB3" />
+          <text
+            x="16"
+            y="20.8"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="13"
+            fontWeight="800"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            Re
+          </text>
+        </svg>
+      );
+
+    case "docker":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 32 32" className={className} fill="none">
+          <rect x="3" y="3" width="26" height="26" rx="7" fill="#1D63ED" />
+          <text
+            x="16"
+            y="20.8"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="13"
+            fontWeight="800"
+            fontFamily="ui-sans-serif, system-ui, sans-serif"
+          >
+            Dk
+          </text>
         </svg>
       );
 

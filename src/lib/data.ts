@@ -57,7 +57,9 @@ export interface Project {
   title: string;
   year: string;
   summary: string;
-  githubUrl: string;
+  /** GitHub'daki depo adı; canlı yıldız bilgisi bununla eşleştirilir. */
+  repoName?: string;
+  githubUrl?: string;
   liveUrl?: string;
   technologies: string[];
 }
@@ -83,8 +85,8 @@ export const SITE_INFO = {
   copyrightHolder: "Mert Uğur",
   year: "2026",
   githubProfileUrl: "https://github.com/mertugur44",
-  linkedinProfileUrl: "https://linkedin.com/in/mertugur",
-  email: "merhaba@mertugur.dev",
+  linkedinProfileUrl: "https://linkedin.com/in/mertugur4416",
+  email: "ugurmert323@gmail.com",
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
@@ -96,7 +98,7 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const HERO_CONTENT: HeroContent = {
   title: "Merhaba, ben Mert.",
-  subtitle: "Sade mimari ve yüksek performansla modern web ürünleri geliştiriyorum.",
+  subtitle: "Yazılım mühendisiyim. Web uygulamaları ve yapay zekâ destekli ürünler geliştiriyorum.",
   primaryCta: {
     label: "Projeler",
     href: "#projeler",
@@ -110,11 +112,11 @@ export const HERO_CONTENT: HeroContent = {
 export const ABOUT_CONTENT: AboutContent = {
   heading: "Hakkımda",
   summary:
-    "Next.js, TypeScript ve Tailwind CSS ile tip güvenli, hızlı ve bakımı kolay arayüzler kuruyorum. Gereksiz bağımlılıklardan uzak durup her teknik kararı somut bir ihtiyaca dayandırıyorum.",
+    "Yeni mezun bir yazılım mühendisiyim. Backend, web ve yapay zekâ alanlarında projeler geliştiriyorum, ikisi şu an canlıda.",
   facts: [
-    { label: "Konum", value: "İstanbul, TR" },
-    { label: "Odak", value: "Frontend & Full-Stack" },
-    { label: "Yaklaşım", value: "Sade, tipli, ölçülebilir" },
+    { label: "Konum", value: "İstanbul" },
+    { label: "Odak", value: "Backend, Web ve Yapay Zekâ" },
+    { label: "Eğitim", value: "Yazılım Mühendisliği, 3.61 / 4.00" },
   ],
 };
 
@@ -123,38 +125,41 @@ export const CAREER_MILESTONES: CareerMilestone[] = [
     id: "staj-1",
     index: "01",
     label: "1. Staj",
-    title: "[1. Staj Şirket / Rol]",
-    period: "1. Durak",
-    organization: "",
-    description: "",
-  },
-  {
-    id: "mezuniyet",
-    index: "02",
-    label: "Mezuniyet",
-    title: "[Mezuniyet Üniversite / Bölüm]",
-    period: "2. Durak",
-    organization: "",
-    description: "",
+    title: "HAWK, Yazılım Departmanı Stajyeri",
+    period: "Ağustos – Eylül 2025",
+    organization: "HAWK",
+    description:
+      "PHP, JavaScript ve MySQL ile ürün, stok ve sipariş yönetimini kapsayan bir e-ticaret uygulaması geliştirdim ve test ettim.",
   },
   {
     id: "staj-2",
-    index: "03",
+    index: "02",
     label: "2. Staj",
-    title: "[2. Staj Şirket / Rol]",
-    period: "3. Durak",
-    organization: "",
-    description: "",
+    title: "VAKKO, Dijital Kanallar Stajyeri",
+    period: "Temmuz – Ağustos 2026",
+    organization: "VAKKO",
+    description:
+      "3 markanın web ve mobil kanallarında 50+ test uyguladım. Sipariş, ürün ve ödeme kayıtlarını SAP Commerce Backoffice'te doğruladım.",
+  },
+  {
+    id: "mezuniyet",
+    index: "03",
+    label: "Mezuniyet",
+    title: "İstanbul Beykent Üniversitesi, Yazılım Mühendisliği",
+    period: "Eylül 2022 – Eylül 2026",
+    organization: "İstanbul Beykent Üniversitesi",
+    description:
+      "3.61 ortalamayla mezun oldum. FinTech ve yapay zekâ üzerine yazdığım makale Çağrı Temel Özel Ödülü'nü aldı.",
   },
   {
     id: "siradaki-durak",
     index: "04",
     label: "Sıradaki Durak",
     title: "Burası şimdilik boş.",
-    period: "4. Durak",
+    period: "",
     organization: "",
     description:
-      "Yeni bir hikaye, iyi bir ekip ve çözülecek güzel problemler arıyorum.",
+      "İyi bir ekip ve çözülecek güzel problemler arıyorum.",
     badge: "Open to Work",
     isOpenSlot: true,
   },
@@ -162,65 +167,74 @@ export const CAREER_MILESTONES: CareerMilestone[] = [
 
 export const PROJECTS_HEADER: ProjectsIntroContent = {
   heading: "Fikir düştü, üretim başladı.",
-  description: "GitHub üzerindeki güncel açık kaynak çalışmalarım.",
+  description: "Canlıdaki ürünlerim, bitirme projem ve kişisel çalışmalarım.",
 };
 
 /**
- * GitHub API erişilemediğinde `/api/projects` için kullanılan kısa yedek liste.
+ * Projeler bölümünde gösterilen seçili projeler. GitHub API erişilemediğinde
+ * `/api/projects` için yedek liste olarak da kullanılır.
  */
 export const PROJECTS: Project[] = [
   {
-    id: "portfolio",
-    title: "portfolio",
+    id: "tadimetre",
+    title: "Tadimetre",
     year: "2026",
     summary:
-      "Next.js App Router, TypeScript, Tailwind CSS ve Motion ile geliştirilmiş kişisel portfolyo sitesi.",
-    githubUrl: "https://github.com/mertugur44/portfolio",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Motion"],
+      "Yorumlardan mekân öneren, yapay zekâ asistanlı canlı platform.",
+    repoName: "venue-review-platform",
+    githubUrl:
+      "https://github.com/mertugur44/venue-review-platform",
+    liveUrl: "https://tadimetre.com",
+    technologies: ["Python/FastAPI", "React", "PostgreSQL"],
   },
   {
-    id: "financial-news-nlp-classification",
-    title: "financial-news-nlp-classification",
-    year: "2025",
+    id: "finans-platformu",
+    title: "Finansal Analiz & AI Platformu",
+    year: "2026",
     summary:
-      "Finansal haber metinlerinin doğal dil işleme yöntemleriyle sınıflandırılması üzerine çalışma.",
-    githubUrl: "https://github.com/mertugur44/financial-news-nlp-classification",
-    technologies: ["Python", "NLP", "Machine Learning"],
+      "Piyasa takibi ve yapay zekâ asistanı. Ekip lideri olduğum bitirme projesi.",
+    liveUrl: "https://kriptotufan.com",
+    technologies: ["Java/Spring Boot", "React", "SQL Server"],
   },
   {
-    id: "dietcok-aspnet-core-calorie-tracker",
-    title: "dietcok-aspnet-core-calorie-tracker",
-    year: "2025",
+    id: "mu-sigorta",
+    title: "MU Sigorta",
+    year: "2026",
     summary:
-      "ASP.NET Core tabanlı günlük kalori ve beslenme takip web uygulaması.",
-    githubUrl: "https://github.com/mertugur44/dietcok-aspnet-core-calorie-tracker",
-    technologies: ["C#", "ASP.NET Core", "Web App"],
-  },
-  {
-    id: "insurance-operations-reporting-system",
-    title: "insurance-operations-reporting-system",
-    year: "2025",
-    summary:
-      "Sigorta operasyon süreçlerini takip etmeye ve raporlamaya yönelik uygulama.",
+      "Poliçe, ödeme ve hasarı tek yerden yöneten sigorta sistemi.",
+    repoName: "insurance-operations-reporting-system",
     githubUrl:
       "https://github.com/mertugur44/insurance-operations-reporting-system",
-    technologies: ["Operations", "Reporting"],
+    technologies: ["Java/Spring Boot", "Oracle", "Spring AI"],
   },
   {
-    id: "42-discovery-piscine-python",
-    title: "42-discovery-piscine-python",
-    year: "2024",
+    id: "finansal-haber",
+    title: "Finansal Haber Sınıflandırma",
+    year: "2025",
     summary:
-      "42 Discovery Piscine kapsamında Python ile geliştirilen temel algoritma ve programlama alıştırmaları.",
-    githubUrl: "https://github.com/mertugur44/42-discovery-piscine-python",
-    technologies: ["Python", "42 Piscine"],
+      "4.845 haberi sınıflandıran, makaleye dönüşen NLP projesi.",
+    repoName: "financial-news-nlp-classification",
+    githubUrl:
+      "https://github.com/mertugur44/financial-news-nlp-classification",
+    technologies: ["Python", "TensorFlow", "Scikit-learn"],
+  },
+  {
+    id: "dietcok",
+    title: "DietCok",
+    year: "2025",
+    summary:
+      "Kalori takip uygulaması. Sorgu süresini 10,6 ms'den 0,1 ms'ye indirdim.",
+    repoName: "dietcok-aspnet-core-calorie-tracker",
+    githubUrl:
+      "https://github.com/mertugur44/dietcok-aspnet-core-calorie-tracker",
+    technologies: ["C#", "ASP.NET Core", "SQL Server"],
   },
 ];
 
 export const SKILLS_HEADER = {
   heading: "Yetenekler",
   description:
-    "Günlük geliştirmede tercih ettiğim temel araçlar ve kullanım alanları.",
+    "Projelerimde ve stajlarımda kullandığım teknolojiler, nerede kullandığımla birlikte.",
 } as const;
 
 export const SKILL_MAPPINGS: SkillMapping[] = [
@@ -228,134 +242,170 @@ export const SKILL_MAPPINGS: SkillMapping[] = [
     id: "python",
     category: "Dil",
     technology: "Python",
-    role: "Veri işleme, NLP ve algoritma geliştirme",
+    role: "Backend ve yapay zekâ",
     usage:
-      "Doğal dil işleme modelleri, betik otomasyonları ve algoritmik problem çözümleri için.",
-    focusAreas: ["NLP", "Veri Analizi", "Algoritmalar"],
+      "Tadimetre'nin API'sini FastAPI ile yazdım. Finansal haber projesinde verileri işleyip modelleri eğittim.",
+    focusAreas: ["FastAPI", "Pandas", "Pytest"],
   },
   {
     id: "java",
     category: "Dil",
     technology: "Java",
-    role: "Nesne yönelimli kurumsal uygulama geliştirme",
+    role: "Kurumsal backend",
     usage:
-      "Modüler backend servisleri, katmanlı mimari ve güçlü tip disiplini gerektiren projeler için.",
-    focusAreas: ["OOP", "Backend Mimari"],
+      "MU Sigorta'yı ve finans platformunu Java ile geliştirdim.",
+    focusAreas: ["JUnit", "Maven", "OOP"],
   },
   {
-    id: "sql",
-    category: "Veri",
-    technology: "SQL",
-    role: "İlişkisel veri modelleme ve sorgu optimizasyonu",
+    id: "spring",
+    category: "Çatı",
+    technology: "Spring Boot",
+    role: "REST ve SOAP servisleri",
     usage:
-      "Şema tasarımı, karmaşık raporlama sorguları ve veri bütünlüğü yönetimi için.",
-    focusAreas: ["Sorgu Tasarımı", "Raporlama", "İndeksleme"],
-  },
-  {
-    id: "plsql",
-    category: "Veri",
-    technology: "PL/SQL",
-    role: "Veritabanı içi prosedürel mantık ve raporlama",
-    usage:
-      "Saklı yordamlar, tetikleyiciler ve operasyonel veri akışlarını veritabanı katmanında yönetmek için.",
-    focusAreas: ["Stored Procedures", "Operasyonel Veri"],
-  },
-  {
-    id: "javascript",
-    category: "Dil",
-    technology: "JavaScript",
-    role: "Etkileşimli web ve istemci/sunucu mantığı",
-    usage:
-      "Modern tarayıcı API'leri, asenkron veri akışları ve dinamik arayüz davranışları için.",
-    focusAreas: ["ESNext", "DOM & Web API"],
-  },
-  {
-    id: "typescript",
-    category: "Dil",
-    technology: "TypeScript (strict)",
-    role: "Tip güvenliği ve veri sözleşmeleri",
-    usage:
-      "Veri modellerini, bileşen arayüzlerini ve API yanıtlarını `any` kullanmadan doğrulamak için.",
-    focusAreas: ["Type Guards", "DTO Tipleri"],
-  },
-  {
-    id: "php",
-    category: "Dil",
-    technology: "PHP",
-    role: "Sunucu taraflı web geliştirme",
-    usage:
-      "Dinamik web uygulamaları, form/oturum akışları ve veritabanı bağlantılı backend sayfaları için.",
-    focusAreas: ["Server-Side Web", "Veri Entegrasyonu"],
+      "MU Sigorta'da SOAP entegrasyonu kurdum, poliçe ve ödeme süreçlerini Spring Batch ile otomatikleştirdim.",
+    focusAreas: ["Spring Security", "Spring Batch", "SOAP"],
   },
   {
     id: "csharp",
     category: "Dil",
     technology: "C#",
-    role: "ASP.NET Core ve uygulama geliştirme",
+    role: "ASP.NET Core ile web geliştirme",
     usage:
-      "Web uygulamaları, katmanlı iş mantığı ve tip güvenli .NET backend projeleri için.",
-    focusAreas: ["ASP.NET Core", ".NET Ekosistemi"],
+      "DietCok'u ASP.NET Core MVC ve Entity Framework Core ile geliştirdim.",
+    focusAreas: ["ASP.NET Core", "EF Core", "LINQ"],
   },
   {
-    id: "cpp",
-    category: "Dil",
-    technology: "C++",
-    role: "Düşük seviye bellek ve algoritma temelleri",
+    id: "ai",
+    category: "Yapay Zekâ",
+    technology: "LLM, RAG ve AI Agents",
+    role: "Yapay zekâyı ürüne eklemek",
     usage:
-      "Performans odaklı veri yapıları, bellek yönetimi ve sistem seviyesi problem çözümleri için.",
-    focusAreas: ["Veri Yapıları", "Bellek Yönetimi"],
+      "Tadimetre'de yorumlardan öneri üreten bir RAG asistanı, MU Sigorta'da veriyi analiz edip raporlayan iki ajan tasarladım.",
+    focusAreas: ["RAG", "LLM Fine-Tuning", "Tool Calling"],
+  },
+  {
+    id: "sql",
+    category: "Veri",
+    technology: "SQL",
+    role: "Veri modelleme ve sorgu optimizasyonu",
+    usage:
+      "SQL Server, PostgreSQL ve MySQL kullandım. DietCok'ta yavaş sorguları inceleyip indeksle hızlandırdım.",
+    focusAreas: ["SQL Server", "PostgreSQL", "İndeksleme"],
+  },
+  {
+    id: "plsql",
+    category: "Veri",
+    technology: "PL/SQL",
+    role: "Oracle Database",
+    usage:
+      "MU Sigorta'nın veritabanı tarafında Oracle ve PL/SQL kullandım.",
+    focusAreas: ["Oracle", "Package", "Raporlama"],
+  },
+  {
+    id: "react",
+    category: "Çatı",
+    technology: "React",
+    role: "Web arayüzleri",
+    usage:
+      "Tadimetre, finans platformu ve bu sitenin arayüzünü React ile geliştirdim.",
+    focusAreas: ["Component yapısı", "Responsive tasarım"],
+  },
+  {
+    id: "typescript",
+    category: "Dil",
+    technology: "TypeScript",
+    role: "Tip güvenli arayüz",
+    usage:
+      "Tadimetre'nin arayüzünde ve bu sitede kullandım.",
+    focusAreas: ["React", "Next.js"],
+  },
+  {
+    id: "javascript",
+    category: "Dil",
+    technology: "JavaScript",
+    role: "Web geliştirme",
+    usage:
+      "HAWK stajımda e-ticaret uygulamasında ve finans platformunun arayüzünde kullandım.",
+    focusAreas: ["Fetch", "Axios"],
   },
   {
     id: "nextjs",
     category: "Çatı",
-    technology: "Next.js (App Router)",
-    role: "Server Components & Route Handler",
+    technology: "Next.js",
+    role: "Bu sitenin temeli",
     usage:
-      "Sunucu öncelikli sayfa mimarisi, görsel/font optimizasyonu ve tekil API katmanı için.",
-    focusAreas: ["SSR & PPR", "BFF API", "Performans"],
+      "Sayfaları ve GitHub'dan proje verisini çeken küçük API'yi Next.js ile kurdum.",
+    focusAreas: ["App Router", "Route Handler"],
   },
   {
     id: "tailwind",
     category: "Stil",
     technology: "Tailwind CSS",
-    role: "Tasarım tokenları & duyarlı düzen",
+    role: "Tasarım ve düzen",
     usage:
-      "Renk paletini, tipografi ölçeğini ve temiz duyarlı grid sistemlerini kurmak için.",
-    focusAreas: ["Design Tokens", "Responsive UI"],
+      "Bu sitenin renklerini, tipografisini ve mobil düzenini kurdum.",
+    focusAreas: ["Responsive tasarım"],
   },
   {
     id: "motion",
     category: "Hareket",
     technology: "Motion",
-    role: "Scroll bağlantılı anlatı geçişleri",
+    role: "Animasyon",
     usage:
-      "Maske geçişleri, erişilebilir (`reduced-motion`) mikro-etkileşimler ve akıcı sahne akışları için.",
-    focusAreas: ["useScroll", "clip-path"],
+      "Bu sitedeki kaydırmaya bağlı sahne geçişlerinde kullandım.",
+    focusAreas: ["Scroll animasyonu", "Reduced motion"],
+  },
+  {
+    id: "php",
+    category: "Dil",
+    technology: "PHP",
+    role: "Sunucu tarafı web geliştirme",
+    usage:
+      "HAWK stajımda ürün, stok ve sipariş yönetimi yapan e-ticaret uygulamasını PHP ve MySQL ile geliştirdim.",
+    focusAreas: ["MySQL", "E-ticaret"],
+  },
+  {
+    id: "cpp",
+    category: "Dil",
+    technology: "C++",
+    role: "Programlama temelleri",
+    usage:
+      "Üniversitede öğrendiğim ilk dil. Veri yapıları ve algoritmaları onunla öğrendim.",
+    focusAreas: ["Veri yapıları", "Algoritmalar"],
+  },
+  {
+    id: "docker",
+    category: "Araç",
+    technology: "Docker",
+    role: "Geliştirme ortamı",
+    usage:
+      "Tadimetre ve MU Sigorta'da uygulama ve veritabanı ortamlarını Docker ile kurdum.",
+    focusAreas: ["Docker Compose"],
   },
   {
     id: "playwright",
     category: "Test",
     technology: "Playwright",
-    role: "Uçtan uca (E2E) doğrulama",
+    role: "Uçtan uca test",
     usage:
-      "Masaüstü ve mobil ekranlarda navigasyon, API ve taşma kontrollerini otomatikleştirmek için.",
-    focusAreas: ["Desktop & Mobile", "CI Doğrulama"],
+      "Bu sitede sayfa, menü, API ve mobil görünüm kontrolleri için kullandım.",
+    focusAreas: ["E2E", "Mobil görünüm"],
   },
   {
     id: "cicd",
     category: "Yayın",
-    technology: "GitHub Actions & AWS Amplify",
-    role: "Otomatik kontrol ve dağıtım",
+    technology: "GitHub Actions",
+    role: "Otomatik test ve build",
     usage:
-      "Lint, build ve E2E testlerini her push'ta doğrulayıp SSR uygulamayı yayına almak için.",
-    focusAreas: ["CI Pipeline", "SSR Hosting"],
+      "Tadimetre'de 500+ backend testini her değişiklikte otomatik çalıştırıyorum.",
+    focusAreas: ["CI", "Otomatik test"],
   },
 ];
 
 export const CONTACT_CONTENT: ContactContent = {
   heading: "İletişim",
   description:
-    "Yeni bir proje, iş birliği ya da teknik bir sohbet için doğrudan ulaşabilirsin.",
+    "İş fırsatları, projeler veya teknik bir sohbet için bana yazabilirsin.",
   email: SITE_INFO.email,
   availability: "E-postalara genellikle 24 saat içinde dönüş yapıyorum.",
 };
@@ -366,20 +416,20 @@ export const SOCIAL_LINKS: SocialLink[] = [
     label: "GitHub",
     handle: "@mertugur44",
     href: SITE_INFO.githubProfileUrl,
-    description: "Açık kaynak depolar, denemeler ve aktif çalışmalar.",
+    description: "Projelerimin kodları ve güncel çalışmalarım.",
   },
   {
     id: "linkedin",
     label: "LinkedIn",
-    handle: "in/mertugur",
+    handle: "in/mertugur4416",
     href: SITE_INFO.linkedinProfileUrl,
-    description: "Deneyim geçmişi ve profesyonel bağlantılar.",
+    description: "Deneyimlerim, sertifikalarım ve iletişim.",
   },
   {
     id: "email",
     label: "E-posta",
     handle: SITE_INFO.email,
     href: `mailto:${SITE_INFO.email}`,
-    description: "Proje görüşmeleri ve doğrudan iletişim için.",
+    description: "İş görüşmeleri ve doğrudan iletişim için.",
   },
 ];

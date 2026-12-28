@@ -15,7 +15,7 @@ export interface SpectrumProjectItem {
   id: string;
   title: string;
   description: string;
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl?: string | null;
   stack: string[];
   stars?: number;
@@ -174,7 +174,7 @@ function SpectrumProjectEntry({
         {/* 17. yüzyıl zarif eğik serif (Cormorant Garamond bold italic) — orijinal depo yazımı */}
         <h3 className="pt-0.5 font-canvas-ornate text-[18px] font-bold italic leading-[1.14] tracking-[0.005em] text-[#1a0f08] sm:text-[19.5px] xl:text-[22px]">
           <a
-            href={item.githubUrl}
+            href={item.liveUrl ?? item.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-baseline gap-1.5 break-words decoration-[#1a0f08]/70 decoration-[1.5px] underline-offset-4 transition-colors hover:text-[#4e1607] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a0f08]"
@@ -195,6 +195,19 @@ function SpectrumProjectEntry({
 
         <p className="pt-0.5 font-canvas-body text-[12px] font-bold italic tracking-[0.02em] text-[#2c1b10] xl:text-[13px]">
           {item.stack.join(" · ")}
+          {item.liveUrl && item.githubUrl ? (
+            <>
+              {" · "}
+              <a
+                href={item.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 hover:text-[#4e1607]"
+              >
+                GitHub
+              </a>
+            </>
+          ) : null}
         </p>
       </article>
     </motion.li>

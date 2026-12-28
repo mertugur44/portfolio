@@ -79,7 +79,10 @@ function mapFallbackProjects(projects: Project[]): ProjectSummary[] {
     id: project.id,
     name: project.title,
     description: project.summary,
-    githubUrl: project.githubUrl,
+    githubUrl:
+      project.githubUrl ??
+      project.liveUrl ??
+      `https://github.com/${GITHUB_USERNAME}`,
     liveUrl: project.liveUrl ?? null,
     language: project.technologies[0] ?? null,
     stars: 0,

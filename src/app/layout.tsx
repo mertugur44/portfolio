@@ -53,9 +53,9 @@ const greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: "Mert Uğur — Yazılım Geliştirici",
+  title: "Mert Uğur — Yazılım Mühendisi",
   description:
-    "Kişisel portfolyo: Modern web teknolojileri, sade mimari ve titiz mühendislik yaklaşımıyla üretilmiş projeler.",
+    "Yazılım mühendisi Mert Uğur'un portfolyosu: backend, web ve yapay zekâ projeleri, staj deneyimleri ve iletişim.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
