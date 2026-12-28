@@ -7,19 +7,19 @@ import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { CAREER_MILESTONES } from "@/lib/data";
 
 // 4 durakta duraklayan (plateau) kamera zamanlaması:
-// Stop 1: 0%-20%, Stop 2: 28%-48%, Stop 3: 56%-76%, Stop 4: 84%-100%
-const PANORAMA_INPUT_RANGE = [0, 0.2, 0.28, 0.48, 0.56, 0.76, 0.84, 1];
+// Stop 1: 0%-18%, Stop 2: 27%-46%, Stop 3: 55%-74%, Stop 4: 83%-100%
+const PANORAMA_INPUT_RANGE = [0, 0.18, 0.27, 0.46, 0.55, 0.74, 0.83, 1];
 
 const STOP_RANGES: ReadonlyArray<readonly [number, number, number, number]> = [
-  [0, 0, 0.2, 0.24],
-  [0.24, 0.28, 0.48, 0.52],
-  [0.52, 0.56, 0.76, 0.8],
-  [0.8, 0.84, 1, 1],
+  [0, 0, 0.18, 0.225],
+  [0.225, 0.27, 0.46, 0.505],
+  [0.505, 0.55, 0.74, 0.785],
+  [0.785, 0.83, 1, 1],
 ];
 
 const SCROLL_SPRING_CONFIG = {
-  stiffness: 180,
-  damping: 30,
+  stiffness: 210,
+  damping: 32,
   mass: 0.25,
   restDelta: 0.0005,
 } as const;
@@ -106,36 +106,36 @@ export function CareerTimelineSection() {
   const stopYs = [stop0Y, stop1Y, stop2Y, stop3Y];
 
   const stop0Events = useTransform(smoothProgress, (v) =>
-    v <= 0.23 ? "auto" : "none",
+    v <= 0.22 ? "auto" : "none",
   );
   const stop1Events = useTransform(smoothProgress, (v) =>
-    v >= 0.25 && v <= 0.51 ? "auto" : "none",
+    v >= 0.23 && v <= 0.5 ? "auto" : "none",
   );
   const stop2Events = useTransform(smoothProgress, (v) =>
-    v >= 0.53 && v <= 0.79 ? "auto" : "none",
+    v >= 0.51 && v <= 0.78 ? "auto" : "none",
   );
   const stop3Events = useTransform(smoothProgress, (v) =>
-    v >= 0.81 ? "auto" : "none",
+    v >= 0.79 ? "auto" : "none",
   );
   const stopPointerEvents = [stop0Events, stop1Events, stop2Events, stop3Events];
 
-  const dot0Opacity = useTransform(smoothProgress, [0, 0.2, 0.28], [1, 1, 0.5]);
-  const dot1Opacity = useTransform(smoothProgress, [0.2, 0.28, 0.48, 0.56], [0.45, 1, 1, 0.5]);
-  const dot2Opacity = useTransform(smoothProgress, [0.48, 0.56, 0.76, 0.84], [0.45, 1, 1, 0.5]);
-  const dot3Opacity = useTransform(smoothProgress, [0.76, 0.84, 1], [0.45, 1, 1]);
+  const dot0Opacity = useTransform(smoothProgress, [0, 0.18, 0.27], [1, 1, 0.5]);
+  const dot1Opacity = useTransform(smoothProgress, [0.18, 0.27, 0.46, 0.55], [0.45, 1, 1, 0.5]);
+  const dot2Opacity = useTransform(smoothProgress, [0.46, 0.55, 0.74, 0.83], [0.45, 1, 1, 0.5]);
+  const dot3Opacity = useTransform(smoothProgress, [0.74, 0.83, 1], [0.45, 1, 1]);
   const dotOpacities = [dot0Opacity, dot1Opacity, dot2Opacity, dot3Opacity];
 
-  const dot0Scale = useTransform(smoothProgress, [0, 0.2, 0.28], [1.28, 1.28, 0.9]);
-  const dot1Scale = useTransform(smoothProgress, [0.2, 0.28, 0.48, 0.56], [0.9, 1.28, 1.28, 0.9]);
-  const dot2Scale = useTransform(smoothProgress, [0.48, 0.56, 0.76, 0.84], [0.9, 1.28, 1.28, 0.9]);
-  const dot3Scale = useTransform(smoothProgress, [0.76, 0.84, 1], [0.9, 1.28, 1.28]);
+  const dot0Scale = useTransform(smoothProgress, [0, 0.18, 0.27], [1.28, 1.28, 0.9]);
+  const dot1Scale = useTransform(smoothProgress, [0.18, 0.27, 0.46, 0.55], [0.9, 1.28, 1.28, 0.9]);
+  const dot2Scale = useTransform(smoothProgress, [0.46, 0.55, 0.74, 0.83], [0.9, 1.28, 1.28, 0.9]);
+  const dot3Scale = useTransform(smoothProgress, [0.74, 0.83, 1], [0.9, 1.28, 1.28]);
   const dotScales = [dot0Scale, dot1Scale, dot2Scale, dot3Scale];
 
   return (
     <section
       ref={sectionRef}
       id="deneyimler"
-      className="relative h-[480vh] w-full bg-[#f2ede2] text-void"
+      className="relative h-[342vh] w-full bg-[#f2ede2] text-void"
     >
       <div className="sticky top-0 flex h-[100dvh] w-full items-center justify-center bg-[#f2ede2] px-2 pt-24 pb-10 sm:px-3">
         <div

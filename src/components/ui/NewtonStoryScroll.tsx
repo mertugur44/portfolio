@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -25,6 +25,8 @@ interface NewtonStoryScrollProps {
 const APPLE_PORTAL_ORIGIN = "39% 46%";
 const PRISM_PORTAL_ORIGIN = "41% 31%";
 
+const emptySubscribe = () => () => {};
+
 const GLASS_CARD_CLASS =
   "w-full max-w-lg rounded-2xl border border-white/15 bg-neutral-950/55 p-6 text-left shadow-xl backdrop-blur-md md:p-8";
 
@@ -37,7 +39,13 @@ export function NewtonStoryScroll({
   projectsIntro,
 }: NewtonStoryScrollProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const isMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
   const prefersReducedMotion = useReducedMotion();
+  const reduceMotion = isMounted && Boolean(prefersReducedMotion);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -54,7 +62,7 @@ export function NewtonStoryScroll({
   // Sahne 2 (25% – 40% arası hızlı, net dairesel portal geçişi)
   const scene2Radius = useTransform(scrollYProgress, [0.25, 0.4], [0, 130]);
   const scene2ClipPath = useMotionTemplate`circle(${scene2Radius}% at ${APPLE_PORTAL_ORIGIN})`;
-  const scene2FadeOpacity = useTransform(scrollYProgress, [0.27, 0.34], [0, 1]);
+  const scene2FadeOpacity = useTransform(scrollYProgress, [0.25, 0.39], [0, 1]);
   const scene2RingScale = useTransform(scrollYProgress, [0.25, 0.4], [0.06, 2.25]);
   const scene2RingOpacity = useTransform(
     scrollYProgress,
@@ -71,7 +79,7 @@ export function NewtonStoryScroll({
   // Sahne 3 (63% – 77% arası hızlı, net dairesel portal geçişi; çift pozlama yok)
   const scene3Radius = useTransform(scrollYProgress, [0.63, 0.77], [0, 135]);
   const scene3ClipPath = useMotionTemplate`circle(${scene3Radius}% at ${PRISM_PORTAL_ORIGIN})`;
-  const scene3FadeOpacity = useTransform(scrollYProgress, [0.65, 0.72], [0, 1]);
+  const scene3FadeOpacity = useTransform(scrollYProgress, [0.63, 0.77], [0, 1]);
   const scene3RingScale = useTransform(scrollYProgress, [0.63, 0.77], [0.06, 2.35]);
   const scene3RingOpacity = useTransform(
     scrollYProgress,
@@ -92,7 +100,7 @@ export function NewtonStoryScroll({
     <section
       ref={containerRef}
       id="ust"
-      className="relative h-[300vh] w-full bg-void"
+      className="relative h-[330vh] w-full bg-void"
     >
       <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-void">
         {/* SAHNE 1: Doğal, canlı renklerle tam ekran illüstrasyon */}
@@ -113,7 +121,7 @@ export function NewtonStoryScroll({
         <motion.div
           style={{
             opacity: scene1TextOpacity,
-            y: prefersReducedMotion ? 0 : scene1TextY,
+            y: reduceMotion ? 0 : scene1TextY,
             pointerEvents: scene1PointerEvents,
           }}
           className="absolute inset-0 z-10 transform-gpu will-change-[transform,opacity]"
@@ -177,13 +185,12 @@ export function NewtonStoryScroll({
           </div>
         </motion.div>
 
-        {/* SAHNE 2: Elmanın düşüşü (hızlı ve net clip-path portal) */}
+        {/* SAHNE 2: Elmanın düşüşü (hızlı ve net clip-path portal; azaltılmış harekette yumuşak opacity geçişi) */}
         <motion.div
-          style={
-            prefersReducedMotion
-              ? { opacity: scene2FadeOpacity }
-              : { clipPath: scene2ClipPath }
-          }
+          style={{
+            clipPath: reduceMotion ? "none" : scene2ClipPath,
+            opacity: reduceMotion ? scene2FadeOpacity : 1,
+          }}
           className="absolute inset-0 z-20 transform-gpu will-change-[clip-path,opacity]"
         >
           <Image
@@ -199,24 +206,22 @@ export function NewtonStoryScroll({
         </motion.div>
 
         {/* Sahne 2 ince portal ışık halkası */}
-        {!prefersReducedMotion ? (
-          <motion.div
-            aria-hidden="true"
-            style={{
-              scale: scene2RingScale,
-              opacity: scene2RingOpacity,
-              left: "39%",
-              top: "46%",
-            }}
-            className="pointer-events-none absolute z-30 h-[85vmax] w-[85vmax] -translate-x-1/2 -translate-y-1/2 transform-gpu rounded-full border border-gold/70 shadow-[0_0_24px_rgba(212,163,89,0.35)] will-change-[transform,opacity]"
-          />
-        ) : null}
+        <motion.div
+          aria-hidden="true"
+          style={{
+            scale: reduceMotion ? 1 : scene2RingScale,
+            opacity: reduceMotion ? 0 : scene2RingOpacity,
+            left: "39%",
+            top: "46%",
+          }}
+          className="pointer-events-none absolute z-30 h-[85vmax] w-[85vmax] -translate-x-1/2 -translate-y-1/2 transform-gpu rounded-full border border-gold/70 shadow-[0_0_24px_rgba(212,163,89,0.35)] will-change-[transform,opacity]"
+        />
 
         {/* Sahne 2 cam kart: Hakkımda */}
         <motion.div
           style={{
             opacity: scene2TextOpacity,
-            y: prefersReducedMotion ? 0 : scene2TextY,
+            y: reduceMotion ? 0 : scene2TextY,
           }}
           className="pointer-events-none absolute inset-0 z-30 transform-gpu will-change-[transform,opacity]"
         >
@@ -245,13 +250,12 @@ export function NewtonStoryScroll({
           </div>
         </motion.div>
 
-        {/* SAHNE 3: Atölyede prizma ve teleskop (hızlı ve net ikinci portal) */}
+        {/* SAHNE 3: Atölyede prizma ve teleskop (hızlı ve net ikinci portal; azaltılmış harekette yumuşak opacity geçişi) */}
         <motion.div
-          style={
-            prefersReducedMotion
-              ? { opacity: scene3FadeOpacity }
-              : { clipPath: scene3ClipPath }
-          }
+          style={{
+            clipPath: reduceMotion ? "none" : scene3ClipPath,
+            opacity: reduceMotion ? scene3FadeOpacity : 1,
+          }}
           className="absolute inset-0 z-40 transform-gpu will-change-[clip-path,opacity]"
         >
           <Image
@@ -271,24 +275,22 @@ export function NewtonStoryScroll({
         </motion.div>
 
         {/* Sahne 3 ince portal ışık halkası */}
-        {!prefersReducedMotion ? (
-          <motion.div
-            aria-hidden="true"
-            style={{
-              scale: scene3RingScale,
-              opacity: scene3RingOpacity,
-              left: "41%",
-              top: "31%",
-            }}
-            className="pointer-events-none absolute z-50 h-[85vmax] w-[85vmax] -translate-x-1/2 -translate-y-1/2 transform-gpu rounded-full border border-parchment/65 shadow-[0_0_24px_rgba(242,237,226,0.3)] will-change-[transform,opacity]"
-          />
-        ) : null}
+        <motion.div
+          aria-hidden="true"
+          style={{
+            scale: reduceMotion ? 1 : scene3RingScale,
+            opacity: reduceMotion ? 0 : scene3RingOpacity,
+            left: "41%",
+            top: "31%",
+          }}
+          className="pointer-events-none absolute z-50 h-[85vmax] w-[85vmax] -translate-x-1/2 -translate-y-1/2 transform-gpu rounded-full border border-parchment/65 shadow-[0_0_24px_rgba(242,237,226,0.3)] will-change-[transform,opacity]"
+        />
 
         {/* Sahne 3 cam kart: Üretim / Projeler geçişi */}
         <motion.div
           style={{
             opacity: scene3TextOpacity,
-            y: prefersReducedMotion ? 0 : scene3TextY,
+            y: reduceMotion ? 0 : scene3TextY,
             pointerEvents: scene3PointerEvents,
           }}
           className="absolute inset-0 z-50 transform-gpu will-change-[transform,opacity]"
