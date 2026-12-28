@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { NewtonStoryScroll } from "@/components/ui/NewtonStoryScroll";
 import { IntroSection } from "@/components/sections/IntroSection";
 import { CareerTimelineSection } from "@/components/sections/CareerTimelineSection";
+import { QuoteInterludeSection } from "@/components/sections/QuoteInterludeSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -24,6 +25,7 @@ export default function Home() {
         />
         <IntroSection />
         <CareerTimelineSection />
+        <QuoteInterludeSection />
         <ProjectsSection />
         <SkillsSection />
         <ContactSection />

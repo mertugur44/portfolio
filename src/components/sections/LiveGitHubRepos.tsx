@@ -1,158 +1,134 @@
-import { GITHUB_USERNAME, getProjectsPayload } from "@/lib/github";
-import { StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+import { PROJECTS, SITE_INFO } from "@/lib/data";
+import {
+  GITHUB_USERNAME,
+  getProjectsPayload,
+  type ProjectSummary,
+} from "@/lib/github";
+import {
+  SpectrumProjectsCanvas,
+  type SpectrumProjectItem,
+} from "@/components/sections/SpectrumProjectsCanvas";
 
-const updatedDateFormatter = new Intl.DateTimeFormat("tr-TR", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
+const ARCHIVE_SLOT: SpectrumProjectItem = {
+  id: "all-github-repos",
+  title: "Tüm GitHub Kayıtları",
+  description:
+    "Tüm açık kaynak depolarım, denemelerim ve güncel kod katkılarım GitHub profilimde.",
+  githubUrl: SITE_INFO.githubProfileUrl,
+  stack: [`github.com/${GITHUB_USERNAME}`, "Açık Kaynak"],
+  isArchiveLink: true,
+};
 
-function formatUpdatedDate(isoDate: string): string {
-  const parsed = Date.parse(isoDate);
-  if (Number.isNaN(parsed)) {
-    return "—";
+function getCuratedFallbackSlots(): SpectrumProjectItem[] {
+  const curated: SpectrumProjectItem[] = PROJECTS.slice(0, 5).map(
+    (project) => ({
+      id: project.id,
+      title: project.title,
+      description: project.summary,
+      githubUrl: project.githubUrl,
+      liveUrl: project.liveUrl ?? null,
+      stack: project.technologies,
+    }),
+  );
+
+  return [...curated, ARCHIVE_SLOT];
+}
+
+function buildLiveSpectrumSlots(
+  liveRepos: ProjectSummary[],
+): SpectrumProjectItem[] {
+  const repoByName = new Map<string, ProjectSummary>();
+  for (const repo of liveRepos) {
+    repoByName.set(repo.name.toLowerCase(), repo);
   }
-  return updatedDateFormatter.format(new Date(parsed));
+
+  const usedIds = new Set<string>();
+  const resolved: SpectrumProjectItem[] = [];
+
+  // Önce doğrulanan projeleri gerçek GitHub verisiyle zenginleştir
+  for (const curated of PROJECTS) {
+    const match = repoByName.get(curated.title.toLowerCase());
+    if (match) {
+      usedIds.add(match.id);
+      const hasLiveDescription =
+        match.description.trim().length > 0 &&
+        match.description !== "Açıklama henüz eklenmemiş.";
+
+      const stack =
+        match.topics.length > 0
+          ? match.topics.slice(0, 3)
+          : match.language
+            ? [
+                match.language,
+                ...curated.technologies.filter(
+                  (tech) => tech.toLowerCase() !== match.language?.toLowerCase(),
+                ),
+              ].slice(0, 3)
+            : curated.technologies;
+
+      resolved.push({
+        id: match.id,
+        title: match.name,
+        description: hasLiveDescription ? match.description : curated.summary,
+        githubUrl: match.githubUrl,
+        liveUrl: match.liveUrl,
+        stack,
+        stars: match.stars,
+      });
+    } else {
+      resolved.push({
+        id: curated.id,
+        title: curated.title,
+        description: curated.summary,
+        githubUrl: curated.githubUrl,
+        liveUrl: curated.liveUrl ?? null,
+        stack: curated.technologies,
+      });
+    }
+  }
+
+  // 6. yuva için varsa ek bir canlı depo ekle, yoksa "Tüm GitHub Kayıtları" kartını kullan
+  for (const repo of liveRepos) {
+    if (resolved.length >= 6) {
+      break;
+    }
+    if (usedIds.has(repo.id)) {
+      continue;
+    }
+
+    resolved.push({
+      id: repo.id,
+      title: repo.name,
+      description: repo.description,
+      githubUrl: repo.githubUrl,
+      liveUrl: repo.liveUrl,
+      stack:
+        repo.topics.length > 0
+          ? repo.topics.slice(0, 3)
+          : repo.language
+            ? [repo.language, "GitHub"]
+            : ["GitHub"],
+      stars: repo.stars,
+    });
+  }
+
+  if (resolved.length < 6) {
+    resolved.push(ARCHIVE_SLOT);
+  }
+
+  return resolved.slice(0, 6);
 }
 
 export async function LiveGitHubRepos() {
   const { projects, source } = await getProjectsPayload();
-  const isLive = source === "github";
+  const slots =
+    source === "github"
+      ? buildLiveSpectrumSlots(projects)
+      : getCuratedFallbackSlots();
 
-  return (
-    <div className="space-y-10">
-      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="space-y-2">
-          <h2 className="font-serif text-3xl font-medium tracking-tight text-parchment sm:text-4xl lg:text-5xl">
-            Projeler
-          </h2>
-          <p className="inline-flex items-center gap-2 text-xs text-parchment-muted">
-            <span
-              aria-hidden="true"
-              className={`h-1.5 w-1.5 rounded-full ${
-                isLive ? "bg-apple" : "bg-gold"
-              }`}
-            />
-            <span>
-              {isLive
-                ? "GitHub'dan canlı repolar"
-                : "GitHub şu an erişilemiyor — yedek liste"}
-            </span>
-          </p>
-        </div>
-
-        <a
-          href={`https://github.com/${GITHUB_USERNAME}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-parchment/20 bg-void/60 px-4 py-2 text-xs font-medium text-parchment-muted backdrop-blur-sm transition-colors hover:border-gold hover:text-gold"
-        >
-          <span>github.com/{GITHUB_USERNAME}</span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            className="h-3.5 w-3.5"
-            fill="none"
-          >
-            <path
-              d="M5 11 11 5m0 0H6m5 0v5"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </a>
-      </div>
-
-      <StaggerGroup
-        as="ul"
-        className="grid gap-4 md:grid-cols-2 lg:grid-cols-3"
-      >
-        {projects.map((repo) => (
-          <StaggerItem
-            as="li"
-            key={repo.id}
-            className="group flex h-full flex-col justify-between rounded-sm border border-parchment/12 bg-void/65 p-5 backdrop-blur-md transition-colors hover:border-gold/40 hover:bg-surface/80"
-          >
-            <div className="space-y-2.5">
-              <div className="flex items-start justify-between gap-3">
-                <a
-                  href={repo.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-serif text-lg font-medium leading-snug text-parchment transition-colors group-hover:text-gold"
-                >
-                  {repo.name}
-                </a>
-                {repo.liveUrl ? (
-                  <a
-                    href={repo.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 rounded-full border border-parchment/20 px-2.5 py-0.5 text-[10px] font-medium text-parchment-muted transition-colors hover:border-gold hover:text-gold"
-                  >
-                    Canlı
-                  </a>
-                ) : null}
-              </div>
-
-              <p className="line-clamp-2 text-sm leading-relaxed text-parchment-muted">
-                {repo.description}
-              </p>
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-parchment/10 pt-3.5 text-xs text-parchment-subtle">
-              <div className="flex items-center gap-3">
-                {repo.language ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-surface/80 px-2.5 py-0.5 text-[11px] text-parchment/90">
-                    <span
-                      aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-gold"
-                    />
-                    {repo.language}
-                  </span>
-                ) : null}
-
-                <span className="inline-flex items-center gap-1">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    className="h-3.5 w-3.5 text-gold/80"
-                    fill="currentColor"
-                  >
-                    <path d="M8 1.6 9.85 5.35l4.14.6-3 2.92.71 4.13L8 11.05 4.3 13l.71-4.13-3-2.92 4.14-.6L8 1.6Z" />
-                  </svg>
-                  {repo.stars}
-                </span>
-              </div>
-
-              <time dateTime={repo.updatedAt}>
-                {formatUpdatedDate(repo.updatedAt)}
-              </time>
-            </div>
-          </StaggerItem>
-        ))}
-      </StaggerGroup>
-    </div>
-  );
+  return <SpectrumProjectsCanvas slots={slots} />;
 }
 
 export function LiveGitHubReposSkeleton() {
-  return (
-    <div className="space-y-10" aria-busy="true">
-      <div className="space-y-2">
-        <div className="h-10 w-40 rounded-sm bg-surface-elevated" />
-        <div className="h-4 w-48 rounded-full bg-surface-elevated" />
-      </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {[1, 2, 3].map((item) => (
-          <div
-            key={item}
-            className="h-40 rounded-sm border border-parchment/10 bg-surface/60 p-5"
-          />
-        ))}
-      </div>
-    </div>
-  );
+  return <SpectrumProjectsCanvas slots={getCuratedFallbackSlots()} />;
 }

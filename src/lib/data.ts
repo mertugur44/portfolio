@@ -175,8 +175,45 @@ export const PROJECTS: Project[] = [
     year: "2026",
     summary:
       "Next.js App Router, TypeScript, Tailwind CSS ve Motion ile geliştirilmiş kişisel portfolyo sitesi.",
-    githubUrl: SITE_INFO.githubProfileUrl,
-    technologies: ["TypeScript", "Next.js", "Tailwind CSS"],
+    githubUrl: "https://github.com/mertugur44/portfolio",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Motion"],
+  },
+  {
+    id: "financial-news-nlp-classification",
+    title: "financial-news-nlp-classification",
+    year: "2025",
+    summary:
+      "Finansal haber metinlerinin doğal dil işleme yöntemleriyle sınıflandırılması üzerine çalışma.",
+    githubUrl: "https://github.com/mertugur44/financial-news-nlp-classification",
+    technologies: ["Python", "NLP", "Machine Learning"],
+  },
+  {
+    id: "dietcok-aspnet-core-calorie-tracker",
+    title: "dietcok-aspnet-core-calorie-tracker",
+    year: "2025",
+    summary:
+      "ASP.NET Core tabanlı günlük kalori ve beslenme takip web uygulaması.",
+    githubUrl: "https://github.com/mertugur44/dietcok-aspnet-core-calorie-tracker",
+    technologies: ["C#", "ASP.NET Core", "Web App"],
+  },
+  {
+    id: "insurance-operations-reporting-system",
+    title: "insurance-operations-reporting-system",
+    year: "2025",
+    summary:
+      "Sigorta operasyon süreçlerini takip etmeye ve raporlamaya yönelik uygulama.",
+    githubUrl:
+      "https://github.com/mertugur44/insurance-operations-reporting-system",
+    technologies: ["Operations", "Reporting"],
+  },
+  {
+    id: "42-discovery-piscine-python",
+    title: "42-discovery-piscine-python",
+    year: "2024",
+    summary:
+      "42 Discovery Piscine kapsamında Python ile geliştirilen temel algoritma ve programlama alıştırmaları.",
+    githubUrl: "https://github.com/mertugur44/42-discovery-piscine-python",
+    technologies: ["Python", "42 Piscine"],
   },
 ];
 
@@ -188,13 +225,49 @@ export const SKILLS_HEADER = {
 
 export const SKILL_MAPPINGS: SkillMapping[] = [
   {
-    id: "nextjs",
-    category: "Çatı",
-    technology: "Next.js (App Router)",
-    role: "Server Components & Route Handler",
+    id: "python",
+    category: "Dil",
+    technology: "Python",
+    role: "Veri işleme, NLP ve algoritma geliştirme",
     usage:
-      "Sunucu öncelikli sayfa mimarisi, görsel/font optimizasyonu ve tekil API katmanı için.",
-    focusAreas: ["SSR & PPR", "BFF API", "Performans"],
+      "Doğal dil işleme modelleri, betik otomasyonları ve algoritmik problem çözümleri için.",
+    focusAreas: ["NLP", "Veri Analizi", "Algoritmalar"],
+  },
+  {
+    id: "java",
+    category: "Dil",
+    technology: "Java",
+    role: "Nesne yönelimli kurumsal uygulama geliştirme",
+    usage:
+      "Modüler backend servisleri, katmanlı mimari ve güçlü tip disiplini gerektiren projeler için.",
+    focusAreas: ["OOP", "Backend Mimari"],
+  },
+  {
+    id: "sql",
+    category: "Veri",
+    technology: "SQL",
+    role: "İlişkisel veri modelleme ve sorgu optimizasyonu",
+    usage:
+      "Şema tasarımı, karmaşık raporlama sorguları ve veri bütünlüğü yönetimi için.",
+    focusAreas: ["Sorgu Tasarımı", "Raporlama", "İndeksleme"],
+  },
+  {
+    id: "plsql",
+    category: "Veri",
+    technology: "PL/SQL",
+    role: "Veritabanı içi prosedürel mantık ve raporlama",
+    usage:
+      "Saklı yordamlar, tetikleyiciler ve operasyonel veri akışlarını veritabanı katmanında yönetmek için.",
+    focusAreas: ["Stored Procedures", "Operasyonel Veri"],
+  },
+  {
+    id: "javascript",
+    category: "Dil",
+    technology: "JavaScript",
+    role: "Etkileşimli web ve istemci/sunucu mantığı",
+    usage:
+      "Modern tarayıcı API'leri, asenkron veri akışları ve dinamik arayüz davranışları için.",
+    focusAreas: ["ESNext", "DOM & Web API"],
   },
   {
     id: "typescript",
@@ -204,6 +277,42 @@ export const SKILL_MAPPINGS: SkillMapping[] = [
     usage:
       "Veri modellerini, bileşen arayüzlerini ve API yanıtlarını `any` kullanmadan doğrulamak için.",
     focusAreas: ["Type Guards", "DTO Tipleri"],
+  },
+  {
+    id: "php",
+    category: "Dil",
+    technology: "PHP",
+    role: "Sunucu taraflı web geliştirme",
+    usage:
+      "Dinamik web uygulamaları, form/oturum akışları ve veritabanı bağlantılı backend sayfaları için.",
+    focusAreas: ["Server-Side Web", "Veri Entegrasyonu"],
+  },
+  {
+    id: "csharp",
+    category: "Dil",
+    technology: "C#",
+    role: "ASP.NET Core ve uygulama geliştirme",
+    usage:
+      "Web uygulamaları, katmanlı iş mantığı ve tip güvenli .NET backend projeleri için.",
+    focusAreas: ["ASP.NET Core", ".NET Ekosistemi"],
+  },
+  {
+    id: "cpp",
+    category: "Dil",
+    technology: "C++",
+    role: "Düşük seviye bellek ve algoritma temelleri",
+    usage:
+      "Performans odaklı veri yapıları, bellek yönetimi ve sistem seviyesi problem çözümleri için.",
+    focusAreas: ["Veri Yapıları", "Bellek Yönetimi"],
+  },
+  {
+    id: "nextjs",
+    category: "Çatı",
+    technology: "Next.js (App Router)",
+    role: "Server Components & Route Handler",
+    usage:
+      "Sunucu öncelikli sayfa mimarisi, görsel/font optimizasyonu ve tekil API katmanı için.",
+    focusAreas: ["SSR & PPR", "BFF API", "Performans"],
   },
   {
     id: "tailwind",
