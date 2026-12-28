@@ -1,6 +1,5 @@
 import { CONTACT_CONTENT, SOCIAL_LINKS } from "@/lib/data";
 import { Container } from "@/components/ui/Container";
-import { SceneLabel } from "@/components/ui/SceneLabel";
 import {
   Reveal,
   StaggerGroup,
@@ -11,13 +10,11 @@ export function ContactSection() {
   return (
     <section
       id="iletisim"
-      className="border-t border-parchment/10 bg-surface py-24 md:py-32"
+      className="scroll-mt-16 border-t border-parchment/10 bg-surface py-20 md:py-28"
     >
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
-          <Reveal className="space-y-6 lg:col-span-6">
-            <SceneLabel text={CONTACT_CONTENT.sceneLabel} accent="apple" />
-
+          <Reveal className="space-y-5 lg:col-span-6">
             <h2 className="font-serif text-4xl font-medium leading-[1.1] tracking-tight text-parchment sm:text-5xl">
               {CONTACT_CONTENT.heading}
             </h2>

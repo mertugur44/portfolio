@@ -12,7 +12,6 @@ export interface SocialLink {
 }
 
 export interface HeroContent {
-  sceneLabel: string;
   title: string;
   subtitle: string;
   primaryCta: {
@@ -23,7 +22,6 @@ export interface HeroContent {
     label: string;
     href: string;
   };
-  scrollHint: string;
 }
 
 export interface AboutFact {
@@ -32,40 +30,36 @@ export interface AboutFact {
 }
 
 export interface AboutContent {
-  sceneLabel: string;
-  dropLabel: string;
   heading: string;
-  lead: string;
-  paragraphs: string[];
-  portraitCaption: string;
-  portraitSubcaption: string;
-  portraitPathHint: string;
+  summary: string;
   facts: AboutFact[];
 }
 
-export interface ProjectMetric {
+export interface CareerMilestone {
+  id: string;
+  index: string;
   label: string;
-  value: string;
+  title: string;
+  period: string;
+  organization: string;
+  description: string;
+  badge?: string;
+  isOpenSlot?: boolean;
+}
+
+export interface ProjectsIntroContent {
+  heading: string;
+  description: string;
 }
 
 export interface Project {
   id: string;
-  index: string;
   title: string;
   year: string;
-  category: string;
   summary: string;
   githubUrl: string;
   liveUrl?: string;
-  problem: string;
-  highlights: string[];
-  metrics: ProjectMetric[];
   technologies: string[];
-}
-
-export interface SkillProjectRef {
-  projectId: string;
-  projectTitle: string;
 }
 
 export interface SkillMapping {
@@ -74,11 +68,10 @@ export interface SkillMapping {
   technology: string;
   role: string;
   usage: string;
-  projects: SkillProjectRef[];
+  focusAreas: string[];
 }
 
 export interface ContactContent {
-  sceneLabel: string;
   heading: string;
   description: string;
   email: string;
@@ -89,10 +82,9 @@ export const SITE_INFO = {
   brandName: "Mert Uğur",
   copyrightHolder: "Mert Uğur",
   year: "2026",
-  githubProfileUrl: "https://github.com/mertugur",
+  githubProfileUrl: "https://github.com/mertugur44",
   linkedinProfileUrl: "https://linkedin.com/in/mertugur",
   email: "merhaba@mertugur.dev",
-  footerNote: "1666 → Bugün · Meraktan mimariye.",
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
@@ -103,129 +95,95 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const HERO_CONTENT: HeroContent = {
-  sceneLabel: "Sahne I · Ağacın Gölgesi",
   title: "Merhaba, ben Mert.",
-  subtitle:
-    "Fikirlerin sade bir sorudan doğup çalışan, hızlı ve uzun ömürlü yazılım sistemlerine dönüştüğü yerde üretiyorum.",
+  subtitle: "Sade mimari ve yüksek performansla modern web ürünleri geliştiriyorum.",
   primaryCta: {
-    label: "Projeleri Gör",
+    label: "Projeler",
     href: "#projeler",
   },
   secondaryCta: {
     label: "GitHub",
     href: SITE_INFO.githubProfileUrl,
   },
-  scrollHint: "Aşağı kaydır — hikaye başlıyor",
 };
 
 export const ABOUT_CONTENT: AboutContent = {
-  sceneLabel: "Sahne II · Elmanın Düşüşü",
-  dropLabel: "Fikir düştü",
-  heading: "Doğru soruyu sormak, çözümün yarısıdır.",
-  lead:
-    "Tıpkı bir elmanın yere düşmesinin yeni bir düşünce biçimini tetiklemesi gibi, karmaşık yazılım problemleri de çoğu zaman basit bir gözlemle çözülür.",
-  paragraphs: [
-    "Modern web uygulamaları geliştirirken odağım yalnızca arayüzün iyi görünmesi değil; tip güvenliği, okunabilir mimari ve gerçek kullanıcı hızıdır.",
-    "Next.js (App Router), TypeScript ve Tailwind CSS üçlüsüyle hem ürün hissiyatı güçlü hem de bakımı kolay kod tabanları kurmaya çalışıyorum. Gereksiz bağımlılıklardan kaçınır, her teknik kararı somut bir ihtiyaca dayandırırım.",
-    "Şu anda uçtan uca test kültürü, temiz API sınırları ve performans odaklı arayüz mühendisliği üzerine çalışıyorum.",
-  ],
-  portraitCaption: "Levha I · Isaac Newton",
-  portraitSubcaption: "Woolsthorpe Bahçesi, 1666",
-  portraitPathHint: "public/images/newton.png",
+  heading: "Hakkımda",
+  summary:
+    "Next.js, TypeScript ve Tailwind CSS ile tip güvenli, hızlı ve bakımı kolay arayüzler kuruyorum. Gereksiz bağımlılıklardan uzak durup her teknik kararı somut bir ihtiyaca dayandırıyorum.",
   facts: [
     { label: "Konum", value: "İstanbul, TR" },
-    { label: "Odak", value: "Frontend & Full-Stack Web" },
+    { label: "Odak", value: "Frontend & Full-Stack" },
     { label: "Yaklaşım", value: "Sade, tipli, ölçülebilir" },
-    { label: "Durum", value: "Yeni projelere açık" },
   ],
 };
 
-export const PROJECTS_HEADER = {
-  sceneLabel: "Sahne III · Aydınlanma ve Üretim",
-  heading: "Fikir düştü, işler başladı.",
-  description:
-    "Işığın prizmadan geçip tayflarına ayrılması gibi; soyut fikirleri ölçülebilir, modüler ve üretime hazır yazılımlara ayırıyorum.",
-} as const;
+export const CAREER_MILESTONES: CareerMilestone[] = [
+  {
+    id: "staj-1",
+    index: "01",
+    label: "1. Staj",
+    title: "[1. Staj Şirket / Rol]",
+    period: "1. Durak",
+    organization: "",
+    description: "",
+  },
+  {
+    id: "mezuniyet",
+    index: "02",
+    label: "Mezuniyet",
+    title: "[Mezuniyet Üniversite / Bölüm]",
+    period: "2. Durak",
+    organization: "",
+    description: "",
+  },
+  {
+    id: "staj-2",
+    index: "03",
+    label: "2. Staj",
+    title: "[2. Staj Şirket / Rol]",
+    period: "3. Durak",
+    organization: "",
+    description: "",
+  },
+  {
+    id: "siradaki-durak",
+    index: "04",
+    label: "Sıradaki Durak",
+    title: "Burası şimdilik boş.",
+    period: "4. Durak",
+    organization: "",
+    description:
+      "Yeni bir hikaye, iyi bir ekip ve çözülecek güzel problemler arıyorum.",
+    badge: "Open to Work",
+    isOpenSlot: true,
+  },
+];
 
+export const PROJECTS_HEADER: ProjectsIntroContent = {
+  heading: "Fikir düştü, üretim başladı.",
+  description: "GitHub üzerindeki güncel açık kaynak çalışmalarım.",
+};
+
+/**
+ * GitHub API erişilemediğinde `/api/projects` için kullanılan kısa yedek liste.
+ */
 export const PROJECTS: Project[] = [
   {
-    id: "yorunge-notlar",
-    index: "01",
-    title: "Yörünge Notlar",
+    id: "portfolio",
+    title: "portfolio",
     year: "2026",
-    category: "Web Uygulaması · Bilgi Yönetimi",
     summary:
-      "Markdown tabanlı notları birbirine bağlayan, klavye öncelikli ve hızlı çalışan kişisel bilgi çalışma alanı.",
-    githubUrl: "https://github.com/mertugur/yorunge-notlar",
-    liveUrl: "https://yorunge-notlar.example.com",
-    problem:
-      "Dağınık belgeler arasında bağlam kaybetmeden arama yapabilmek ve ağ yapısındaki fikirleri sade bir arayüzde takip etmek.",
-    highlights: [
-      "App Router ve sunucu bileşenleriyle ilk yükleme süresini düşük tutan modüler sayfa mimarisi.",
-      "Strict TypeScript şemalarıyla not etiketleme, geri bağlantılar ve filtreleme akışlarının uçtan uca tip güvenliği.",
-      "Tailwind CSS ile düşük göz yorgunluğuna sahip koyu tema tasarım tokenları ve klavye odak yönetimi.",
-    ],
-    metrics: [
-      { label: "Mimari", value: "Modüler" },
-      { label: "Tip Kapsamı", value: "%100" },
-      { label: "Test Hedefi", value: "Playwright" },
-    ],
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    id: "prizma-takip",
-    index: "02",
-    title: "Prizma GitHub İzleyici",
-    year: "2026",
-    category: "BFF & Veri Görselleştirme",
-    summary:
-      "GitHub depolarının dil dağılımını, son commit hareketlerini ve katkı özetlerini tek bir arayüzde sadeleştiren panel.",
-    githubUrl: "https://github.com/mertugur/prizma-github",
-    liveUrl: "https://prizma-github.example.com",
-    problem:
-      "İstemci tarafında hız limitine takılmadan ve API anahtarlarını dışarı sızdırmadan güncel GitHub verilerini düzenli şekilde göstermek.",
-    highlights: [
-      "Tek bir `src/app/api/` Route Handler katmanı üzerinden önbellekli ve şema doğrulamalı veri çekme deseni.",
-      "API yanıtları için `any` içermeyen kesin DTO arayüzleri ve hata durumlarına dayanıklı UI iskeleti.",
-      "Ek grafik kütüphanesi eklemeden hafif SVG ve CSS ile oluşturulan dil dağılım çubukları.",
-    ],
-    metrics: [
-      { label: "Backend", value: "Tek Route Handler" },
-      { label: "Bağımlılık", value: "Minimal" },
-      { label: "Yayın", value: "AWS Amplify" },
-    ],
-    technologies: ["Next.js", "TypeScript", "GitHub API", "Tailwind CSS"],
-  },
-  {
-    id: "sarkac-lab",
-    index: "03",
-    title: "Sarkaç Etkileşim Laboratuvarı",
-    year: "2025",
-    category: "Arayüz & Hareket Denemeleri",
-    summary:
-      "Fizik tabanlı geçişleri, scroll bağlantılı anlatıları ve erişilebilir hareket tercihlerini test eden küçük bileşen arşivi.",
-    githubUrl: "https://github.com/mertugur/sarkac-lab",
-    problem:
-      "Animasyonları yalnızca dekorasyon olarak değil, hikaye anlatımını ve kullanıcı yönlendirmesini güçlendiren performanslı araçlar haline getirmek.",
-    highlights: [
-      "Motion (Framer Motion) için `prefers-reduced-motion` uyumlu yay ve sönümleme ön ayarları.",
-      "Playwright ile farklı ekran boyutlarında görsel regresyon ve kaydırma akışı kontrolleri.",
-      "GitHub Actions üzerinden her push sonrasında otomatik derleme ve kalite kontrol hattı.",
-    ],
-    metrics: [
-      { label: "Erişilebilirlik", value: "Reduced Motion" },
-      { label: "CI/CD", value: "GitHub Actions" },
-      { label: "E2E", value: "Playwright" },
-    ],
-    technologies: ["React", "TypeScript", "Motion", "Playwright", "GitHub Actions"],
+      "Next.js App Router, TypeScript, Tailwind CSS ve Motion ile geliştirilmiş kişisel portfolyo sitesi.",
+    githubUrl: SITE_INFO.githubProfileUrl,
+    technologies: ["TypeScript", "Next.js", "Tailwind CSS"],
   },
 ];
 
 export const SKILLS_HEADER = {
-  sceneLabel: "Yetenekler · Uygulama Haritası",
-  heading: "Ne kullanıyorum, nerede kullandım?",
+  heading: "Yetenekler",
   description:
-    "Soyut yıldız puanları yerine her teknolojiyi gerçekten kullandığım projelerle ve çözdüğü problemle eşleştiriyorum.",
+    "Günlük geliştirmede tercih ettiğim temel araçlar ve kullanım alanları.",
 } as const;
 
 export const SKILL_MAPPINGS: SkillMapping[] = [
@@ -233,13 +191,10 @@ export const SKILL_MAPPINGS: SkillMapping[] = [
     id: "nextjs",
     category: "Çatı",
     technology: "Next.js (App Router)",
-    role: "Sayfa mimarisi, font optimizasyonu & Route Handler",
+    role: "Server Components & Route Handler",
     usage:
-      "Sunucu öncelikli bileşen ayrımı, statik içerik optimizasyonu ve ileride eklenecek tekil BFF katmanı için kullanıyorum.",
-    projects: [
-      { projectId: "yorunge-notlar", projectTitle: "Yörünge Notlar" },
-      { projectId: "prizma-takip", projectTitle: "Prizma GitHub İzleyici" },
-    ],
+      "Sunucu öncelikli sayfa mimarisi, görsel/font optimizasyonu ve tekil API katmanı için.",
+    focusAreas: ["SSR & PPR", "BFF API", "Performans"],
   },
   {
     id: "typescript",
@@ -247,33 +202,26 @@ export const SKILL_MAPPINGS: SkillMapping[] = [
     technology: "TypeScript (strict)",
     role: "Tip güvenliği ve veri sözleşmeleri",
     usage:
-      "Veri modellerini, bileşen arayüzlerini ve API yanıtlarını `any` kullanmadan derleme zamanında güvence altına almak için.",
-    projects: [
-      { projectId: "yorunge-notlar", projectTitle: "Yörünge Notlar" },
-      { projectId: "prizma-takip", projectTitle: "Prizma GitHub İzleyici" },
-      { projectId: "sarkac-lab", projectTitle: "Sarkaç Lab" },
-    ],
+      "Veri modellerini, bileşen arayüzlerini ve API yanıtlarını `any` kullanmadan doğrulamak için.",
+    focusAreas: ["Type Guards", "DTO Tipleri"],
   },
   {
     id: "tailwind",
     category: "Stil",
     technology: "Tailwind CSS",
-    role: "Tasarım tokenları & duyarlı yerleşim",
+    role: "Tasarım tokenları & duyarlı düzen",
     usage:
-      "Renk paletini, tipografi hiyerarşisini ve gereksiz CSS şişkinliği olmadan duyarlı grid sistemlerini kurmak için.",
-    projects: [
-      { projectId: "yorunge-notlar", projectTitle: "Yörünge Notlar" },
-      { projectId: "prizma-takip", projectTitle: "Prizma GitHub İzleyici" },
-    ],
+      "Renk paletini, tipografi ölçeğini ve temiz duyarlı grid sistemlerini kurmak için.",
+    focusAreas: ["Design Tokens", "Responsive UI"],
   },
   {
     id: "motion",
     category: "Hareket",
-    technology: "Motion (Framer Motion)",
-    role: "Fizik tabanlı anlatı geçişleri",
+    technology: "Motion",
+    role: "Scroll bağlantılı anlatı geçişleri",
     usage:
-      "Bir sonraki aşamada elmanın düşüşü, sahne geçişleri ve erişilebilir etkileşim mikro-animasyonları için planlanıyor.",
-    projects: [{ projectId: "sarkac-lab", projectTitle: "Sarkaç Lab" }],
+      "Maske geçişleri, erişilebilir (`reduced-motion`) mikro-etkileşimler ve akıcı sahne akışları için.",
+    focusAreas: ["useScroll", "clip-path"],
   },
   {
     id: "playwright",
@@ -281,8 +229,8 @@ export const SKILL_MAPPINGS: SkillMapping[] = [
     technology: "Playwright",
     role: "Uçtan uca (E2E) doğrulama",
     usage:
-      "Navigasyon akışlarını, duyarlı görünümü ve temel etkileşimleri gerçek tarayıcıda doğrulamak için.",
-    projects: [{ projectId: "sarkac-lab", projectTitle: "Sarkaç Lab" }],
+      "Masaüstü ve mobil ekranlarda navigasyon, API ve taşma kontrollerini otomatikleştirmek için.",
+    focusAreas: ["Desktop & Mobile", "CI Doğrulama"],
   },
   {
     id: "cicd",
@@ -290,19 +238,15 @@ export const SKILL_MAPPINGS: SkillMapping[] = [
     technology: "GitHub Actions & AWS Amplify",
     role: "Otomatik kontrol ve dağıtım",
     usage:
-      "Lint, build ve test adımlarını otomatikleştirip projeyi kesintisiz şekilde yayına almak için.",
-    projects: [
-      { projectId: "prizma-takip", projectTitle: "Prizma GitHub İzleyici" },
-      { projectId: "sarkac-lab", projectTitle: "Sarkaç Lab" },
-    ],
+      "Lint, build ve E2E testlerini her push'ta doğrulayıp SSR uygulamayı yayına almak için.",
+    focusAreas: ["CI Pipeline", "SSR Hosting"],
   },
 ];
 
 export const CONTACT_CONTENT: ContactContent = {
-  sceneLabel: "İletişim · Sonraki Fikir",
-  heading: "Yeni bir proje veya fikir mi var?",
+  heading: "İletişim",
   description:
-    "Yazılım geliştirme, arayüz mimarisi ya da iş birliği fırsatları için bana aşağıdaki kanallardan doğrudan ulaşabilirsin.",
+    "Yeni bir proje, iş birliği ya da teknik bir sohbet için doğrudan ulaşabilirsin.",
   email: SITE_INFO.email,
   availability: "E-postalara genellikle 24 saat içinde dönüş yapıyorum.",
 };
@@ -311,7 +255,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     id: "github",
     label: "GitHub",
-    handle: "@mertugur",
+    handle: "@mertugur44",
     href: SITE_INFO.githubProfileUrl,
     description: "Açık kaynak depolar, denemeler ve aktif çalışmalar.",
   },

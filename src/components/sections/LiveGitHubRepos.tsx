@@ -10,7 +10,7 @@ const updatedDateFormatter = new Intl.DateTimeFormat("tr-TR", {
 function formatUpdatedDate(isoDate: string): string {
   const parsed = Date.parse(isoDate);
   if (Number.isNaN(parsed)) {
-    return "Tarih bilinmiyor";
+    return "—";
   }
   return updatedDateFormatter.format(new Date(parsed));
 }
@@ -20,35 +20,32 @@ export async function LiveGitHubRepos() {
   const isLive = source === "github";
 
   return (
-    <div className="pt-20 md:pt-24">
-      <div className="flex flex-col items-start justify-between gap-4 pb-8 sm:flex-row sm:items-end">
-        <div className="space-y-3">
-          <div
-            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] ${
-              isLive
-                ? "border-apple/35 bg-apple/10 text-parchment"
-                : "border-gold/30 bg-gold/10 text-gold"
-            }`}
-          >
+    <div className="space-y-10">
+      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="space-y-2">
+          <h2 className="font-serif text-3xl font-medium tracking-tight text-parchment sm:text-4xl lg:text-5xl">
+            Projeler
+          </h2>
+          <p className="inline-flex items-center gap-2 text-xs text-parchment-muted">
             <span
               aria-hidden="true"
               className={`h-1.5 w-1.5 rounded-full ${
                 isLive ? "bg-apple" : "bg-gold"
               }`}
             />
-            <span>{isLive ? "GitHub'dan Canlı" : "Yedek Liste"}</span>
-          </div>
-
-          <h3 className="font-serif text-2xl font-medium tracking-tight text-parchment sm:text-3xl">
-            Açık Kaynak Depolar
-          </h3>
+            <span>
+              {isLive
+                ? "GitHub'dan canlı repolar"
+                : "GitHub şu an erişilemiyor — yedek liste"}
+            </span>
+          </p>
         </div>
 
         <a
           href={`https://github.com/${GITHUB_USERNAME}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-parchment-muted transition-colors hover:text-gold"
+          className="inline-flex items-center gap-2 rounded-full border border-parchment/20 bg-void/60 px-4 py-2 text-xs font-medium text-parchment-muted backdrop-blur-sm transition-colors hover:border-gold hover:text-gold"
         >
           <span>github.com/{GITHUB_USERNAME}</span>
           <svg
@@ -76,7 +73,7 @@ export async function LiveGitHubRepos() {
           <StaggerItem
             as="li"
             key={repo.id}
-            className="group flex h-full flex-col justify-between border border-parchment/10 bg-surface/75 p-5 transition-colors hover:border-gold/35"
+            className="group flex h-full flex-col justify-between rounded-sm border border-parchment/12 bg-void/65 p-5 backdrop-blur-md transition-colors hover:border-gold/40 hover:bg-surface/80"
           >
             <div className="space-y-2.5">
               <div className="flex items-start justify-between gap-3">
@@ -108,7 +105,7 @@ export async function LiveGitHubRepos() {
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-parchment/10 pt-3.5 text-xs text-parchment-subtle">
               <div className="flex items-center gap-3">
                 {repo.language ? (
-                  <span className="inline-flex items-center gap-1.5 text-parchment/85">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-surface/80 px-2.5 py-0.5 text-[11px] text-parchment/90">
                     <span
                       aria-hidden="true"
                       className="h-1.5 w-1.5 rounded-full bg-gold"
@@ -143,16 +140,16 @@ export async function LiveGitHubRepos() {
 
 export function LiveGitHubReposSkeleton() {
   return (
-    <div className="pt-20 md:pt-24" aria-busy="true">
-      <div className="space-y-3 pb-8">
-        <div className="h-5 w-32 rounded-full bg-surface-elevated" />
-        <div className="h-8 w-56 rounded-sm bg-surface-elevated" />
+    <div className="space-y-10" aria-busy="true">
+      <div className="space-y-2">
+        <div className="h-10 w-40 rounded-sm bg-surface-elevated" />
+        <div className="h-4 w-48 rounded-full bg-surface-elevated" />
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {[1, 2, 3].map((item) => (
           <div
             key={item}
-            className="h-40 border border-parchment/10 bg-surface/60 p-5"
+            className="h-40 rounded-sm border border-parchment/10 bg-surface/60 p-5"
           />
         ))}
       </div>
