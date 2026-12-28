@@ -160,19 +160,8 @@ function SpectrumProjectEntry({
       />
 
       <article className="group relative flex flex-col justify-between space-y-1 xl:space-y-1.5">
-        {/* İnce mürekkep üst çizgisi ve doygun prizma renk işareti */}
-        <div
-          aria-hidden="true"
-          className="relative h-[1.5px] w-full bg-[#1a0f08]/35"
-        >
-          <span
-            className="absolute top-0 left-0 h-[3px] w-8 -translate-y-[0.75px] rounded-full transition-all duration-300 group-hover:w-14"
-            style={{ backgroundColor: zone.accentHex }}
-          />
-        </div>
-
         {/* 17. yüzyıl zarif eğik serif (Cormorant Garamond bold italic) — orijinal depo yazımı */}
-        <h3 className="pt-0.5 font-canvas-ornate text-[18px] font-bold italic leading-[1.14] tracking-[0.005em] text-[#1a0f08] sm:text-[19.5px] xl:text-[22px]">
+        <h3 className="font-canvas-ornate text-[18px] font-bold italic leading-[1.14] tracking-[0.005em] text-[#1a0f08] sm:text-[19.5px] xl:text-[22px]">
           <a
             href={item.liveUrl ?? item.githubUrl}
             target="_blank"
@@ -340,10 +329,10 @@ export function SpectrumProjectsCanvas({ slots }: SpectrumProjectsCanvasProps) {
                   className="shrink-0 pb-2 text-center transform-gpu will-change-[opacity] sm:pb-3 lg:pb-2 xl:pb-3"
                 >
                   <p className="font-canvas-title text-[11px] font-bold uppercase tracking-[0.28em] text-[#2c1b10] lg:text-[10.5px] xl:text-[11.5px]">
-                    03 — PROJELER
+                    03
                   </p>
                   <h2 className="mt-1 font-canvas-title text-2xl font-bold tracking-[0.05em] text-[#1a0f08] lg:mt-0.5 lg:text-xl xl:text-[1.72rem]">
-                    Tayf &amp; Çalışmalar
+                    Projeler
                   </h2>
                   <div
                     aria-hidden="true"

@@ -54,11 +54,11 @@ export function QuoteInterludeSection() {
           <span className="h-px flex-1 bg-[#c8a97e]/30" />
         </div>
 
-        <figcaption className="flex flex-col items-center gap-1">
-          <span className="font-signature text-3xl font-normal tracking-wide text-[#d4a359] sm:text-4xl">
+        <figcaption className="flex flex-col items-center gap-2">
+          <span className="font-signature text-[3.2rem] leading-[1.1] font-normal tracking-wide text-[#d4a359] sm:text-[3.6rem] md:text-[3.9rem]">
             Isaac Newton
           </span>
-          <span className="font-canvas-title text-[10px] font-medium uppercase tracking-[0.28em] text-[#a79782]">
+          <span className="font-canvas-title text-xs font-medium uppercase tracking-[0.3em] text-[#b4a48e] sm:text-[13px]">
             1675
           </span>
         </figcaption>

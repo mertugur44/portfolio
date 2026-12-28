@@ -8,8 +8,8 @@ export function IntroSection() {
       className="scroll-mt-16 bg-parchment py-24 text-void md:py-32"
     >
       <Container>
-        <Reveal className="space-y-14 md:space-y-20">
-          <h2 className="mx-auto max-w-4xl text-center font-serif text-3xl font-medium leading-[1.2] tracking-tight text-void sm:text-4xl lg:text-5xl">
+        <Reveal className="mx-auto max-w-4xl space-y-12 md:space-y-16">
+          <h2 className="text-center font-serif text-3xl font-medium leading-[1.2] tracking-tight text-void sm:text-4xl lg:text-5xl">
             Fikri alıp çalışan bir ürüne dönüştürmeyi seviyorum.
           </h2>
 
@@ -18,11 +18,11 @@ export function IntroSection() {
             className="h-px w-full bg-void/15"
           />
 
-          <div className="grid gap-6 md:grid-cols-12 md:items-start md:gap-12">
-            <h3 className="font-serif text-2xl font-semibold tracking-tight text-void sm:text-3xl md:col-span-5">
+          <div className="grid gap-4 md:grid-cols-[13.5rem_1fr] md:items-baseline md:gap-8 lg:gap-10">
+            <h3 className="font-serif text-2xl font-semibold tracking-tight text-void sm:text-3xl">
               Ben kimim?
             </h3>
-            <p className="max-w-xl text-base leading-relaxed text-void/75 sm:text-lg md:col-span-7">
+            <p className="font-canvas-body text-lg font-medium leading-[1.62] text-[#1c140d] sm:text-xl md:text-[1.32rem]">
               İstanbul Beykent Üniversitesi Yazılım Mühendisliği mezunuyum.
               Projelerimde Java, Python ve C# ile backend, React ile arayüz
               geliştiriyorum. Canlıdaki projem Tadimetre&apos;de yorumlardan

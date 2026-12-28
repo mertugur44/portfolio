@@ -127,7 +127,7 @@ export function NewtonStoryScroll({
           className="absolute inset-0 z-10 transform-gpu will-change-[transform,opacity]"
         >
           <div className={CARD_POSITION_CLASS}>
-            <div className={`${GLASS_CARD_CLASS} space-y-5`}>
+            <div className={`${GLASS_CARD_CLASS} space-y-4`}>
               <h1 className="font-serif text-4xl font-medium leading-[1.08] tracking-tight text-parchment sm:text-5xl lg:text-6xl">
                 <span className="block">Merhaba,</span>{" "}
                 <span className="block">ben Mert.</span>
@@ -135,52 +135,6 @@ export function NewtonStoryScroll({
               <p className="text-base leading-relaxed text-parchment/90 sm:text-lg">
                 {hero.subtitle}
               </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link
-                  href={hero.primaryCta.href}
-                  className="inline-flex items-center gap-2 rounded-full bg-apple px-5 py-2.5 text-sm font-medium text-parchment transition-colors hover:bg-apple-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-apple"
-                >
-                  <span>{hero.primaryCta.label}</span>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    className="h-3.5 w-3.5"
-                    fill="none"
-                  >
-                    <path
-                      d="M8 3v10m0 0-4-4m4 4 4-4"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </Link>
-
-                <a
-                  href={hero.secondaryCta.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-medium text-parchment transition-colors hover:border-gold hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-                >
-                  <span>{hero.secondaryCta.label}</span>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    className="h-3.5 w-3.5"
-                    fill="none"
-                  >
-                    <path
-                      d="M5 11 11 5m0 0H6m5 0v5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </a>
-              </div>
             </div>
           </div>
         </motion.div>
@@ -234,14 +188,19 @@ export function NewtonStoryScroll({
                 {about.summary}
               </p>
 
-              <dl className="flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-4">
+              <dl className="grid grid-cols-1 gap-x-8 gap-y-3 border-t border-white/15 pt-4 sm:grid-cols-[minmax(5.5rem,auto)_1fr]">
                 {about.facts.map((fact) => (
-                  <div key={fact.label} className="space-y-0.5">
+                  <div key={fact.label} className="space-y-1">
                     <dt className="text-[11px] font-medium uppercase tracking-[0.18em] text-gold">
                       {fact.label}
                     </dt>
-                    <dd className="text-sm font-medium text-parchment">
-                      {fact.value}
+                    <dd className="text-sm font-medium leading-snug text-parchment">
+                      <span className="block">{fact.value}</span>
+                      {fact.secondaryLine ? (
+                        <span className="mt-0.5 block whitespace-nowrap text-parchment/90">
+                          {fact.secondaryLine}
+                        </span>
+                      ) : null}
                     </dd>
                   </div>
                 ))}

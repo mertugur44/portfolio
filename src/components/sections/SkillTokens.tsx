@@ -460,72 +460,91 @@ export function SkillBrandLogo({
     case "spring":
       return (
         <svg aria-hidden="true" viewBox="0 0 32 32" className={className} fill="none">
-          <rect x="3" y="3" width="26" height="26" rx="7" fill="#5B9A36" />
-          <text
-            x="16"
-            y="20.8"
-            textAnchor="middle"
+          {/* Spring Boot altıgen kalkan ve yaprak vektörü */}
+          <path
+            d="M16 3.2L27.1 9.6v12.8L16 28.8 4.9 22.4V9.6L16 3.2Z"
+            fill="#6DB33F"
+          />
+          <path
+            d="M22.4 10.6c-.7 4.7-3.9 8.7-9.6 9.8-.7.1-1.3-.1-1.5-.6 3.4-.5 6.4-2.5 8.1-5.6-3.9.9-7.9 2.9-9.1 5.9-.5-.9-.7-1.9-.6-3.1.4-4 4.4-6.9 10.4-6.8.9 0 1.7.1 2.3.4Z"
             fill="#FFFFFF"
-            fontSize="13"
-            fontWeight="800"
-            fontFamily="ui-sans-serif, system-ui, sans-serif"
-          >
-            SB
-          </text>
+          />
+          <circle cx="11.2" cy="21.9" r="1.25" fill="#FFFFFF" />
         </svg>
       );
 
     case "ai":
       return (
         <svg aria-hidden="true" viewBox="0 0 32 32" className={className} fill="none">
-          <rect x="3" y="3" width="26" height="26" rx="7" fill="#7C3AED" />
-          <text
-            x="16"
-            y="20.8"
-            textAnchor="middle"
-            fill="#FFFFFF"
-            fontSize="13"
-            fontWeight="800"
-            fontFamily="ui-sans-serif, system-ui, sans-serif"
-          >
-            AI
-          </text>
+          {/* LLM / RAG yapay zekâ kıvılcım ve sinir ağı düğümleri */}
+          <path
+            d="M16 4.2c.9 5.3 3.5 7.9 8.8 8.8-5.3.9-7.9 3.5-8.8 8.8-.9-5.3-3.5-7.9-8.8-8.8 5.3-.9 7.9-3.5 8.8-8.8Z"
+            fill="#7C3AED"
+          />
+          <path
+            d="M24.2 19.8c.4 2.3 1.5 3.4 3.8 3.8-2.3.4-3.4 1.5-3.8 3.8-.4-2.3-1.5-3.4-3.8-3.8 2.3-.4 3.4-1.5 3.8-3.8Z"
+            fill="#A855F7"
+          />
+          <circle cx="8.2" cy="23.2" r="2" fill="#6D28D9" />
+          <path
+            d="M9.8 21.8l3.5-3.2"
+            stroke="#7C3AED"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
         </svg>
       );
 
     case "react":
       return (
         <svg aria-hidden="true" viewBox="0 0 32 32" className={className} fill="none">
-          <rect x="3" y="3" width="26" height="26" rx="7" fill="#0E8FB3" />
-          <text
-            x="16"
-            y="20.8"
-            textAnchor="middle"
-            fill="#FFFFFF"
-            fontSize="13"
-            fontWeight="800"
-            fontFamily="ui-sans-serif, system-ui, sans-serif"
-          >
-            Re
-          </text>
+          {/* React atom yörüngeleri ve çekirdek */}
+          <circle cx="16" cy="16" r="2.4" fill="#087EA4" />
+          <ellipse
+            cx="16"
+            cy="16"
+            rx="12.2"
+            ry="4.7"
+            stroke="#087EA4"
+            strokeWidth="1.75"
+          />
+          <ellipse
+            cx="16"
+            cy="16"
+            rx="12.2"
+            ry="4.7"
+            transform="rotate(60 16 16)"
+            stroke="#087EA4"
+            strokeWidth="1.75"
+          />
+          <ellipse
+            cx="16"
+            cy="16"
+            rx="12.2"
+            ry="4.7"
+            transform="rotate(120 16 16)"
+            stroke="#087EA4"
+            strokeWidth="1.75"
+          />
         </svg>
       );
 
     case "docker":
       return (
         <svg aria-hidden="true" viewBox="0 0 32 32" className={className} fill="none">
-          <rect x="3" y="3" width="26" height="26" rx="7" fill="#1D63ED" />
-          <text
-            x="16"
-            y="20.8"
-            textAnchor="middle"
-            fill="#FFFFFF"
-            fontSize="13"
-            fontWeight="800"
-            fontFamily="ui-sans-serif, system-ui, sans-serif"
-          >
-            Dk
-          </text>
+          {/* Docker konteyner blokları ve balina silüeti */}
+          <rect x="7.5" y="12.2" width="3.1" height="2.8" rx="0.5" fill="#1D63ED" />
+          <rect x="11.2" y="12.2" width="3.1" height="2.8" rx="0.5" fill="#1D63ED" />
+          <rect x="14.9" y="12.2" width="3.1" height="2.8" rx="0.5" fill="#1D63ED" />
+          <rect x="18.6" y="12.2" width="3.1" height="2.8" rx="0.5" fill="#1D63ED" />
+          <rect x="11.2" y="8.8" width="3.1" height="2.8" rx="0.5" fill="#1D63ED" />
+          <rect x="14.9" y="8.8" width="3.1" height="2.8" rx="0.5" fill="#1D63ED" />
+          <rect x="14.9" y="5.4" width="3.1" height="2.8" rx="0.5" fill="#1D63ED" />
+          <path
+            d="M27.6 14.3c-.9-.6-2.2-.7-3.3-.3-.2-1.2-.9-2.2-1.9-2.8l-.5-.3-.3.5c-.6 1-.7 2.3-.2 3.3-.5.3-1.4.6-2.5.6H4.8c-.3 2.4.2 5.3 2.1 7.2 1.8 1.8 4.5 2.7 8 2.7 6.5 0 11.4-3 13.7-8.6 1 .1 2.1-.1 2.7-1.1l.2-.4-.9-.8Z"
+            fill="#1D63ED"
+          />
+          <circle cx="10.4" cy="19.6" r="1" fill="#FFFFFF" />
         </svg>
       );
 

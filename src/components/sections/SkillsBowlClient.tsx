@@ -592,34 +592,34 @@ export function SkillsBowlClient({
     <section
       ref={sectionRef}
       id="yetenekler"
-      className="relative scroll-mt-16 border-t border-[#c8a97e]/15 bg-[#120e0b] py-20 text-[#f5efe4] md:py-28"
+      className="relative scroll-mt-16 border-t border-[#c8a97e]/15 bg-[#120e0b] py-14 text-[#f5efe4] md:py-16 lg:py-18"
       style={{
         backgroundImage:
           "radial-gradient(ellipse 75% 55% at 50% 18%, rgba(212, 163, 89, 0.08), transparent 70%)",
       }}
     >
-      <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 md:space-y-9 lg:px-8">
         {/* Üst başlık */}
-        <header className="mx-auto max-w-2xl space-y-3 text-center">
+        <header className="mx-auto max-w-2xl space-y-2 text-center">
           <p className="font-canvas-title text-[11px] font-medium uppercase tracking-[0.26em] text-[#c8a97e]">
             03.5 — YETENEKLER
           </p>
-          <h2 className="font-canvas-title text-3xl font-semibold tracking-[0.04em] text-[#f5efe4] sm:text-4xl lg:text-5xl">
+          <h2 className="font-canvas-title text-3xl font-semibold tracking-[0.04em] text-[#f5efe4] sm:text-4xl lg:text-[2.75rem]">
             {heading}
           </h2>
           <p className="font-canvas-body text-base leading-relaxed text-[#d8ccb8] sm:text-lg">
             {description}
           </p>
-          <p className="font-canvas-body text-sm italic text-[#c8a97e]/90">
+          <p className="font-canvas-body text-lg font-semibold italic text-[#ebd2a4] sm:text-xl">
             Ya Newton yerçekimini hiç keşfetmeseydi?
           </p>
         </header>
 
         {/* Büyük yerçekimsiz cam küre + antika parşömen inceleme plaketi */}
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Sol/Orta: Geniş, yerçekimsiz cam küre haznesi */}
           <div className="flex flex-col items-center lg:col-span-7">
-            <div className="relative flex w-full max-w-[540px] flex-col items-center sm:max-w-[600px] lg:max-w-[640px]">
+            <div className="relative flex w-full max-w-[480px] flex-col items-center sm:max-w-[530px] lg:max-w-[565px]">
               {/* Tam dairesel yerçekimsiz cam küre sahnesi */}
               <div
                 ref={stageRef}
@@ -809,41 +809,31 @@ export function SkillsBowlClient({
                 </svg>
               </div>
 
-              {/* Küreyi kavrayan antika pirinç halka ve ceviz kaide */}
-              <div
-                aria-hidden="true"
-                className="relative -mt-6 flex flex-col items-center"
+              {/* Küreyi kavrayan tıklanabilir antika pirinç halka ve ceviz kaide (tıklandığında küreleri savurur) */}
+              <button
+                type="button"
+                onClick={handleNudgeOrbit}
+                aria-label="Küreleri savur"
+                title="Küreleri savur"
+                className="group/pedestal relative z-30 -mt-6 flex cursor-pointer flex-col items-center rounded-xl px-2 py-0.5 transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d4a359]"
               >
-                <div
-                  className="h-3.5 w-40 rounded-full border border-[#563818]/65 shadow-[0_6px_14px_rgba(0,0,0,0.48)] sm:w-48"
+                <span
+                  aria-hidden="true"
+                  className="block h-3.5 w-36 rounded-full border border-[#563818]/65 shadow-[0_6px_14px_rgba(0,0,0,0.48)] transition-[filter,box-shadow] duration-200 group-hover/pedestal:brightness-115 group-hover/pedestal:shadow-[0_0_18px_rgba(212,163,89,0.4)] sm:w-44"
                   style={{
                     background:
                       "linear-gradient(90deg, #68451e 0%, #d4a359 34%, #f2d497 52%, #a8783b 78%, #583917 100%)",
                   }}
                 />
-                <div
-                  className="-mt-0.5 h-4 w-56 rounded-b-xl border-x border-b border-[#c8a97e]/22 shadow-[0_14px_28px_rgba(0,0,0,0.62)] sm:w-72"
+                <span
+                  aria-hidden="true"
+                  className="-mt-0.5 block h-4 w-52 rounded-b-xl border-x border-b border-[#c8a97e]/22 shadow-[0_14px_28px_rgba(0,0,0,0.62)] transition-colors duration-200 group-hover/pedestal:border-[#d4a359]/55 sm:w-64"
                   style={{
                     background:
                       "linear-gradient(180deg, #3e2717 0%, #24160d 62%, #150c07 100%)",
                   }}
                 />
-              </div>
-
-              {/* Alt etkileşim ipucu + yerçekimsiz dürtü düğmesi */}
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-xs text-[#b7a790]">
-                <span className="font-canvas-body text-sm italic">
-                  Yerçekimsiz boşlukta süzülüyorlar — tutun, savurun veya sayfayı kaydırın
-                </span>
-
-                <button
-                  type="button"
-                  onClick={handleNudgeOrbit}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#c8a97e]/30 bg-[#1e1712] px-3.5 py-1 text-[11px] font-medium tracking-[0.08em] text-[#e8d8be] transition-colors hover:border-[#d4a359] hover:text-[#f5efe4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4a359]"
-                >
-                  <span>Küreleri Savur</span>
-                </button>
-              </div>
+              </button>
             </div>
           </div>
 

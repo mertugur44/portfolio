@@ -27,6 +27,7 @@ export interface HeroContent {
 export interface AboutFact {
   label: string;
   value: string;
+  secondaryLine?: string;
 }
 
 export interface AboutContent {
@@ -115,8 +116,11 @@ export const ABOUT_CONTENT: AboutContent = {
     "Yeni mezun bir yazılım mühendisiyim. Backend, web ve yapay zekâ alanlarında projeler geliştiriyorum, ikisi şu an canlıda.",
   facts: [
     { label: "Konum", value: "İstanbul" },
-    { label: "Odak", value: "Backend, Web ve Yapay Zekâ" },
-    { label: "Eğitim", value: "Yazılım Mühendisliği, 3.61 / 4.00" },
+    {
+      label: "Eğitim",
+      value: "İstanbul Beykent Üniversitesi",
+      secondaryLine: "Yazılım Mühendisliği, 3.61 / 4.00",
+    },
   ],
 };
 
