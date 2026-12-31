@@ -110,5 +110,3 @@ This version is retained as a record of my first personal portfolio development 
 ## Author
 
 **Mert Uğur** — Software Engineer
-
-[GitHub](https://github.com/mertugur44)
