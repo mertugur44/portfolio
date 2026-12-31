@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+# Personal Portfolio — Experimental Edition
+
+An experimental personal portfolio website developed as my first attempt at creating a distinctive online presence as a software engineer.
+
+Inspired by Isaac Newton's discoveries, the website combines illustrated environments, scroll-driven storytelling, interactive animations, and professional content to present my career journey, technical skills, and software projects through a continuous visual narrative.
+
+## Project Background
+
+Rather than following a conventional portfolio layout, I wanted to explore how storytelling, illustration, and interactive frontend development could create a more memorable experience.
+
+Although the prototype introduced several creative design concepts, the overall experience did not fully align with my vision for a professional personal website. I therefore decided not to release this version publicly as a live website.
+
+This repository preserves the original implementation, design experiments, and technical experience gained throughout the development process. A new portfolio is being developed separately with a refined visual direction and a stronger focus on usability and professional presentation.
+
+## Application Preview
+
+### Newton-Inspired Landing Page
+
+![Landing Page](docs/screenshots/1.png)
+
+### Scroll-Driven Storytelling
+
+![Scroll-Driven Storytelling](docs/screenshots/2.png)
+
+### Interactive Career Timeline
+
+![Career Timeline](docs/screenshots/3.png)
+
+### Project Showcase
+
+![Project Showcase](docs/screenshots/4.png)
+
+### Interactive Skills Visualization
+
+![Skills Visualization](docs/screenshots/5.png)
+
+### Contact Carousel
+
+![Contact Carousel](docs/screenshots/6.png)
+
+## Key Features
+
+| Feature | Description |
+|---|---|
+| Visual Storytelling | Newton-inspired illustrated scenes connecting different sections of the portfolio. |
+| Scroll-Driven Animations | Animated transitions that guide visitors through a continuous visual narrative. |
+| Career Timeline | Interactive presentation of internships, education, and professional milestones. |
+| Project Showcase | Canvas-inspired presentation of selected software projects and their technologies. |
+| Skills Visualization | Interactive technology visualization inspired by the concept of gravity. |
+| Contact Carousel | Animated contact cards providing access to GitHub, LinkedIn, and email. |
+| GitHub Integration | Server-side API integration for retrieving repository information. |
+| Automated Testing | End-to-end testing with Playwright and CI configuration through GitHub Actions. |
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Framework | Next.js, React |
+| Programming Language | TypeScript |
+| Styling | Tailwind CSS, CSS |
+| Animation | Motion |
+| API Integration | GitHub REST API, Backend for Frontend (BFF) |
+| Testing | Playwright |
+| Code Quality | ESLint |
+| CI/CD | GitHub Actions |
+| Deployment Configuration | AWS Amplify |
+
+## Design and Development Experience
+
+The project provided practical experience in:
+
+- Developing interactive interfaces with Next.js, React, and TypeScript.
+- Implementing scroll-driven animations and visual transitions.
+- Combining illustrated environments with reusable frontend components.
+- Designing interactive timelines, technology visualizations, and carousel components.
+- Integrating external APIs through a server-side BFF approach.
+- Configuring automated browser testing and continuous integration workflows.
+- Evaluating the balance between creative visual design, usability, and professional presentation.
 
 ## Getting Started
 
-First, run the development server:
+Clone the repository:
+
+```bash
+git clone https://github.com/mertugur44/portfolio-old.git
+cd portfolio-old
+```
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Status
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Experimental prototype — not released as a live website.**
 
-## Learn More
+This version is retained as a record of my first personal portfolio development experience. The next iteration is being developed as a separate project, incorporating the lessons learned from this prototype.
 
-To learn more about Next.js, take a look at the following resources:
+## Author
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Mert Uğur** — Software Engineer
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[GitHub](https://github.com/mertugur44)
